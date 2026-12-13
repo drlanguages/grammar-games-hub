@@ -34,6 +34,7 @@
     UI.sound.set(cfg.sound !== false);
 
     stage.innerHTML =
+      '<div class="scene-backdrop">' + (window.DLG_STAGES ? window.DLG_STAGES.millionaire() : '') + '</div>' +
       '<div class="mil-wrap">' +
         '<div class="mil-main">' +
           '<div class="mil-top">' +
