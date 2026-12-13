@@ -182,8 +182,8 @@
     var wrap = document.getElementById('revealWrap');
     if (!wrap) return;
     var f = Math.max(0, 1 - revealed / 24);
-    wrap.style.setProperty('--rb', (14 * Math.pow(f, 1.35)).toFixed(1) + 'px');
-    wrap.style.setProperty('--rs', (1 + 0.06 * f).toFixed(3));
+    wrap.style.setProperty('--rb', (10 * Math.pow(f, 1.6)).toFixed(1) + 'px');
+    wrap.style.setProperty('--rs', (1 + 0.04 * f).toFixed(3));
   }
 
   function revealAll() {
