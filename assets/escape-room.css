@@ -137,3 +137,13 @@ body[data-game="escape"]{--accent:#8657E8}
 .room-stage::before{background:linear-gradient(180deg,transparent,var(--floor) 55%,var(--floor) 100%)}
 .room-stage{box-shadow:inset 0 -40px 60px -60px rgba(27,42,74,.5)}
 .room-head{box-shadow:0 8px 18px -16px rgba(27,42,74,.5)}
+
+/* readability of the drawn room on light walls */
+.wall-art{filter:contrast(1.45) saturate(1.15)}
+.room-name{line-height:1.2}
+@media (max-width:760px){
+  .room-title{flex-wrap:wrap;gap:4px}
+  .room-name{white-space:normal;font-size:13.5px}
+  .room-num{font-size:9.5px;letter-spacing:.18em}
+  .keys{width:100%;justify-content:flex-end}
+}
