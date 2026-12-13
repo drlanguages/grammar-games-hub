@@ -47,6 +47,7 @@
     }));
 
     stage.innerHTML =
+      '<div class="scene-backdrop">' + (window.DLG_STAGES ? window.DLG_STAGES.mystery() : '') + '</div>' +
       '<div class="mb-head">' +
         '<div class="mb-turn" id="mbTurn"></div>' +
         '<div class="mb-scores" id="mbScores"></div>' +
