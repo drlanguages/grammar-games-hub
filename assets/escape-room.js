@@ -165,6 +165,13 @@
   function renderRoom() {
     if (roomIdx >= rooms.length) return startBoss();
     var room = rooms[roomIdx];
+    var SLOTS = [
+      'left:5%;top:14%',
+      'left:13%;bottom:14%',
+      'left:33%;bottom:8%',
+      'left:48%;top:12%',
+      'left:63%;top:26%'
+    ];
     var objs = room.items.map(function (it, i) {
       return '<button class="object' + (room.solved[i] ? ' solved' : '') + '" data-p="' + i + '" type="button" style="' + (SLOTS[i] || SLOTS[0]) + '">' +
         '<span class="ico">' + icon(OBJECTS[i % OBJECTS.length].icon) + '</span>' +
@@ -183,13 +190,6 @@
     }).join('');
     var lock = '<span class="door-lock"><svg viewBox="0 0 24 24" width="12" height="12"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>';
 
-    var SLOTS = [
-      'left:5%;top:14%',
-      'left:13%;bottom:14%',
-      'left:33%;bottom:8%',
-      'left:48%;top:12%',
-      'left:63%;top:26%'
-    ];
     stage.innerHTML =
       '<div class="esc-wrap">' +
         '<div class="room" data-env="' + room.env.id + '">' +
