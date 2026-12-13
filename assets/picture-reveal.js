@@ -97,6 +97,7 @@
       tileEls.push(t);
     }
     revealOrder = U.shuffle(tileEls.map(function (_, i) { return i; }));
+    applyBlur();
     if (cfg.seconds > 0) updateRing = UI.countdownRing(document.getElementById('timerWrap'), cfg.seconds);
     else document.getElementById('timerWrap').innerHTML = '<span class="ring-txt" style="position:static">\u221E</span>';
 
@@ -176,6 +177,25 @@
     setTimeout(nextStep, rec.correct ? 1150 : 1900);
   }
 
+  /* the picture sharpens as tiles come off, and is fully sharp at the end */
+  function applyBlur() {
+    var wrap = document.getElementById('revealWrap');
+    if (!wrap) return;
+    var f = Math.max(0, 1 - revealed / 24);
+    wrap.style.setProperty('--rb', (14 * Math.pow(f, 1.35)).toFixed(1) + 'px');
+    wrap.style.setProperty('--rs', (1 + 0.06 * f).toFixed(3));
+  }
+
+  function revealAll() {
+    while (revealed < 24) {
+      tileEls[revealOrder[revealed]].classList.add('off');
+      revealed++;
+    }
+    var wrap = document.getElementById('revealWrap');
+    if (wrap) wrap.classList.add('solved');
+    paintHud();
+  }
+
   function liftTiles(n) {
     for (var k = 0; k < n && revealed < 24; k++) {
       var idx = revealOrder[revealed];
@@ -188,13 +208,14 @@
       if (gb && !guessUsed) gb.disabled = false;
     }
     if (revealed >= 24) document.getElementById('revealWrap').classList.add('solved');
+    applyBlur();
     paintHud();
   }
 
   function nextStep() {
     if (finished) return;
     var item = session.next();
-    if (!item) return finish();
+    if (!item) { revealAll(); setTimeout(finish, 2400); return; }
     renderQuestion();
   }
 
