@@ -7,18 +7,20 @@ body[data-game="picture"]{--accent:#3985F7}
   border:1px solid rgba(57,133,247,.18);background:var(--sky);
   box-shadow:0 26px 54px -34px rgba(27,42,74,.45)}
 .reveal-wrap .scene-svg{display:block;position:absolute;inset:0;width:100%;height:100%;
-  filter:blur(13px) saturate(.9) brightness(1.02);transform:scale(1.06);
+  filter:blur(9px) saturate(1.15) brightness(.96);transform:scale(1.06);
   transition:filter .8s ease,transform .8s ease}
 .reveal-wrap .scene-img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
   filter:blur(14px) saturate(.9);transform:scale(1.06);transition:filter .8s ease,transform .8s ease}
 .reveal-wrap.solved .scene-svg,.reveal-wrap.solved .scene-img{filter:none;transform:none}
 .tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr);
   gap:3px;padding:3px}
-.tile{position:relative;border-radius:8px;background:linear-gradient(150deg,#FFFFFF,#E6F0FF);
-  border:1px solid rgba(57,133,247,.22);box-shadow:0 4px 10px -8px rgba(27,42,74,.5);
+.tile{position:relative;border-radius:9px;background:linear-gradient(150deg,#D7E9FF 0%,#BFD8FF 55%,#AFCCFF 100%);
+  border:1px solid rgba(57,133,247,.34);box-shadow:0 6px 14px -10px rgba(27,42,74,.6), inset 0 1px 0 rgba(255,255,255,.85);
   transition:transform .5s cubic-bezier(.2,.8,.3,1),opacity .5s;transform-origin:center}
-.tile::after{content:"";position:absolute;inset:0;border-radius:8px;
-  background:radial-gradient(120% 120% at 30% 20%,rgba(57,133,247,.10),transparent 62%)}
+.tile::before{content:"";position:absolute;inset:auto 0 0 0;height:38%;border-radius:0 0 9px 9px;
+  background:linear-gradient(180deg,transparent,rgba(57,133,247,.14))}
+.tile::after{content:"";position:absolute;inset:0;border-radius:9px;
+  background:radial-gradient(120% 120% at 30% 20%,rgba(255,255,255,.55),transparent 62%)}
 .tile.off{opacity:0;transform:scale(.35) rotate(var(--rot,12deg));pointer-events:none}
 .tile.flip{animation:flipout .55s ease forwards}
 @keyframes flipout{60%{transform:rotateY(90deg) scale(.9)}100%{opacity:0;transform:rotateY(90deg) scale(.4)}}
