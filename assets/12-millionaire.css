@@ -1,0 +1,73 @@
+/* Millionaire Challenge - game 03 */
+body[data-game="millionaire"]{--accent:#ffc94d}
+.mil-wrap{display:grid;grid-template-columns:1fr 268px;gap:clamp(12px,2vw,22px);align-items:start;margin-top:4px}
+.mil-main{display:flex;flex-direction:column;gap:12px}
+.mil-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.lifelines{display:flex;gap:8px;flex-wrap:wrap}
+.life{display:flex;align-items:center;gap:7px;border:1px solid rgba(255,201,77,.35);border-radius:11px;
+  background:rgba(255,201,77,.08);color:#ffe6a8;padding:9px 13px;font-weight:900;font-size:12px;cursor:pointer;transition:.18s}
+.life:hover:not(.used){background:rgba(255,201,77,.18);transform:translateY(-1px)}
+.life.used{opacity:.32;cursor:not-allowed;text-decoration:line-through}
+.life svg{width:15px;height:15px}
+.mil-status{display:flex;align-items:center;gap:12px}
+.prize-now{font-size:clamp(15px,2vw,19px);font-weight:900;color:var(--gold);letter-spacing:-.01em}
+.qstage{position:relative;background:linear-gradient(165deg,rgba(23,33,54,.97),rgba(8,12,22,.98));
+  border:1px solid rgba(255,201,77,.28);border-radius:20px;padding:clamp(18px,3vw,30px);
+  box-shadow:0 40px 80px -50px #000, inset 0 1px 0 rgba(255,255,255,.05);min-height:300px;
+  display:flex;flex-direction:column;justify-content:center}
+.qstage::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(700px 220px at 50% 0%,rgba(255,201,77,.1),transparent 70%)}
+.qstage.flash-ok{animation:okFlash .7s ease}
+.qstage.flash-bad{animation:badFlash .7s ease}
+@keyframes okFlash{0%,100%{box-shadow:0 40px 80px -50px #000}40%{box-shadow:0 0 0 2px rgba(52,211,153,.8),0 0 60px -10px rgba(52,211,153,.7)}}
+@keyframes badFlash{0%,100%{box-shadow:0 40px 80px -50px #000}40%{box-shadow:0 0 0 2px rgba(255,107,107,.85),0 0 60px -10px rgba(255,107,107,.7)}}
+.shake{animation:shake .45s}
+@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+.mil-qlead{font-size:11px;font-weight:900;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
+.mil-stem{font-size:clamp(19px,2.5vw,27px);font-weight:800;line-height:1.4;color:#fff;margin:0 0 20px;text-align:center}
+.mil-stem .blank{display:inline-block;min-width:56px;text-align:center;color:var(--gold);border-bottom:2px solid var(--gold);padding:0 6px;margin:0 2px}
+.mil-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mil-opt{display:flex;align-items:center;gap:12px;border:1px solid rgba(120,160,255,.24);border-radius:13px;
+  background:linear-gradient(160deg,rgba(17,26,43,.95),rgba(9,14,26,.95));color:#eaf2ff;padding:14px 16px;
+  font-size:clamp(14px,1.6vw,16.5px);font-weight:700;cursor:pointer;transition:.16s;text-align:left;font-family:inherit}
+.mil-opt:hover{border-color:rgba(255,201,77,.7);background:linear-gradient(160deg,rgba(255,201,77,.16),rgba(9,14,26,.95));transform:translateY(-2px)}
+.mil-opt .lt{flex:0 0 auto;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-weight:900;
+  font-size:13px;color:var(--gold);background:rgba(255,201,77,.12);border:1px solid rgba(255,201,77,.3)}
+.mil-opt.right{background:linear-gradient(160deg,rgba(52,211,153,.28),rgba(52,211,153,.06));border-color:rgba(52,211,153,.85)}
+.mil-opt.right .lt{background:var(--green);color:#04150e;border-color:transparent}
+.mil-opt.bad{background:linear-gradient(160deg,rgba(255,107,107,.26),rgba(255,107,107,.05));border-color:rgba(255,107,107,.8)}
+.mil-opt.bad .lt{background:var(--red);color:#210606;border-color:transparent}
+.mil-opt.gone{opacity:.18;text-decoration:line-through;pointer-events:none}
+.mil-opt:disabled{cursor:default}
+.mil-opts.locked .mil-opt:hover{transform:none;border-color:rgba(120,160,255,.24);background:linear-gradient(160deg,rgba(17,26,43,.95),rgba(9,14,26,.95))}
+/* ladder */
+.ladder{background:linear-gradient(180deg,rgba(19,28,46,.95),rgba(8,12,22,.97));border:1px solid rgba(255,201,77,.22);
+  border-radius:18px;padding:12px;box-shadow:0 30px 60px -50px #000;position:sticky;top:74px}
+.ladder h4{margin:0 0 10px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink3);text-align:center}
+.rungs{display:flex;flex-direction:column-reverse;gap:4px}
+.rung{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 11px;border-radius:9px;
+  font-size:12.5px;font-weight:800;color:var(--ink3);background:rgba(255,255,255,.02);transition:.25s}
+.rung .n{width:18px;color:var(--ink3);font-weight:900}
+.rung .v{color:var(--ink2)}
+.rung.done{color:#0a1020;background:linear-gradient(90deg,rgba(255,201,77,.9),rgba(255,176,58,.75))}
+.rung.done .n,.rung.done .v{color:#0a1020}
+.rung.now{color:#fff;background:linear-gradient(90deg,rgba(58,160,255,.35),rgba(58,160,255,.12));
+  box-shadow:0 0 0 1px rgba(58,160,255,.6) inset}
+.rung.now .v{color:var(--gold)}
+/* game over / winner */
+.mil-modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;
+  background:rgba(3,6,14,.88);backdrop-filter:blur(7px);padding:18px}
+.mil-modal.open{display:flex}
+.mil-card{width:min(600px,100%);background:linear-gradient(165deg,rgba(23,33,54,.99),rgba(8,12,22,.99));
+  border:1px solid rgba(255,201,77,.4);border-radius:20px;padding:26px;text-align:center}
+.mil-card h2{font-size:clamp(22px,3.4vw,32px);font-weight:900;margin:0 0 8px;
+  background:linear-gradient(100deg,#fff,#ffc94d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mil-card p{color:var(--ink2);margin:0 0 16px;font-size:14.5px;line-height:1.55}
+.mil-card .big{font-size:clamp(26px,4vw,38px);font-weight:900;color:var(--gold);margin:6px 0 14px;letter-spacing:-.02em}
+.mil-card .explain{text-align:left}
+.mil-actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+@media (max-width:900px){
+  .mil-wrap{grid-template-columns:1fr}
+  .ladder{position:static;order:2}
+  .mil-opts{grid-template-columns:1fr}
+}
