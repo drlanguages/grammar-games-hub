@@ -253,3 +253,9 @@ select:focus{outline:none;border-color:var(--accent)}
 .res-mark{width:46px;height:46px;margin-bottom:6px;opacity:.95}
 .res-mark svg{width:100%;height:100%}
 @media (max-width:520px){.setup-hero .hero-svg{max-height:130px}}
+
+/* ---------- illustrated stage sets behind the play area ---------- */
+.stage{position:relative;isolation:isolate}
+.scene-backdrop{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;border-radius:26px}
+.scene-backdrop svg{width:100%;height:100%;display:block}
+.stage > *:not(.scene-backdrop){position:relative;z-index:1}
