@@ -59,6 +59,7 @@
     memoriseMs = cfg.difficulty === 'hard' ? 2800 : cfg.difficulty === 'easy' ? 6500 : 4500;
 
     stage.innerHTML =
+      '<div class="scene-backdrop">' + (window.DLG_STAGES ? window.DLG_STAGES.memory() : '') + '</div>' +
       '<div class="wm-wrap">' +
         '<div class="wm-hud">' +
           '<div class="wm-players" id="wmPlayers"></div>' +
