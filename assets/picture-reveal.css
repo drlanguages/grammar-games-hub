@@ -1,10 +1,13 @@
 /* Picture Reveal - game 01 */
-:root{--accent:#3aa0ff;--accent2:#9b6bff}
-body[data-game="picture"]{--accent:#3aa0ff}
+:root{--accent:#ff8a3d;--accent2:#9b6bff}
+body[data-game="picture"]{--accent:#ff8a3d}
 .pr-layout{display:grid;grid-template-columns:1.5fr .92fr;gap:clamp(14px,2vw,24px);align-items:start;margin-top:6px}
 .pr-stage{position:sticky;top:74px}
 .reveal-wrap{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:8/5;border:1px solid var(--line2);
   box-shadow:0 40px 80px -50px #000, inset 0 0 0 1px rgba(255,255,255,.04);background:#0a1120}
+.reveal-wrap .scene-img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:blur(13px) saturate(.7) brightness(.5);transform:scale(1.06);transition:filter .8s ease,transform .8s ease}
+.reveal-wrap.solved .scene-img{filter:none;transform:none}
 .reveal-wrap .scene-svg{display:block;position:absolute;inset:0;width:100%;height:100%;
   filter:blur(13px) saturate(.65) brightness(.42);transform:scale(1.06);
   transition:filter .8s ease,transform .8s ease}
