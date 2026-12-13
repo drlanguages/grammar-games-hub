@@ -135,7 +135,7 @@
     });
     var cur = session.player();
     document.getElementById('streak').textContent = cur.streak > 1 ? cur.streak + '\u00d7 streak' : '';
-    document.getElementById('prProgress').textContent = (session.index + 1) + ' / ' + session.items.length + ' \u00b7 ' + revealed + '/24 tiles';
+    document.getElementById('prProgress').textContent = Math.min(session.index + 1, session.items.length) + ' / ' + session.items.length + ' \u00b7 ' + revealed + '/24 tiles';
   }
 
   /* ---------------- question flow ---------------- */
