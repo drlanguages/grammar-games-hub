@@ -62,6 +62,96 @@
     };
   }
 
+
+  /* ============================== ART ==============================
+     One drawn illustration per game, in the hub palette: navy, orange,
+     cream, gold, with purple as the cool accent. */
+  var ART = {
+    picture: function () {
+      return '<svg viewBox="0 0 620 200" class="hero-svg" role="presentation">' +
+        '<defs><linearGradient id="h-p1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ffc94d"/></linearGradient>' +
+        '<linearGradient id="h-p2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3a5c"/><stop offset="1" stop-color="#101a2c"/></linearGradient></defs>' +
+        '<rect x="18" y="26" width="250" height="150" rx="14" fill="url(#h-p2)" stroke="#3d5480"/>' +
+        '<circle cx="212" cy="70" r="18" fill="url(#h-p1)" opacity=".9"/>' +
+        '<path d="M30 168 L110 96 L156 140 L196 104 L258 168 Z" fill="#3d5480"/>' +
+        '<path d="M30 168 L110 96 L156 140 L196 104 L258 168 Z" fill="url(#h-p1)" opacity=".35"/>' +
+        '<g fill="#0b1220" opacity=".85"><rect x="18" y="26" width="52" height="34" rx="6"/><rect x="74" y="26" width="52" height="34" rx="6"/>' +
+        '<rect x="130" y="26" width="52" height="34" rx="6"/><rect x="18" y="64" width="52" height="34" rx="6"/></g>' +
+        '<g fill="none" stroke="#ffc94d" stroke-width="3" opacity=".85"><rect x="300" y="52" width="120" height="98" rx="10"/><path d="M300 84h120"/></g>' +
+        '<circle cx="360" cy="118" r="20" fill="#9b6bff" opacity=".55"/>' +
+        '<path d="M440 150 l40 -70 40 70z" fill="none" stroke="#fff3e0" stroke-width="3" opacity=".8"/>' +
+        '<circle cx="500" cy="60" r="16" fill="#ffc94d" opacity=".9"/>' +
+        '<g fill="#fff3e0" opacity=".5"><rect x="440" y="164" width="140" height="6" rx="3"/></g></svg>';
+    },
+    escape: function () {
+      return '<svg viewBox="0 0 620 200" class="hero-svg" role="presentation">' +
+        '<defs><linearGradient id="h-e1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a5c"/><stop offset="1" stop-color="#120d22"/></linearGradient></defs>' +
+        '<rect x="20" y="18" width="580" height="166" rx="14" fill="url(#h-e1)" opacity=".7"/>' +
+        '<g stroke="#5b4382" stroke-width="2" fill="none" opacity=".8"><path d="M20 74h580M20 130h580"/><path d="M120 18v166M320 18v166M500 18v166"/></g>' +
+        '<path d="M232 176 V86 a52 52 0 0 1 104 0 v90" fill="none" stroke="#ff8a3d" stroke-width="8" opacity=".95"/>' +
+        '<rect x="250" y="96" width="68" height="80" rx="8" fill="#0b1220" stroke="#ffc94d" stroke-width="3"/>' +
+        '<circle cx="304" cy="136" r="5" fill="#ffc94d"/>' +
+        '<g fill="none" stroke="#fff3e0" stroke-width="3" opacity=".85"><circle cx="404" cy="118" r="14"/><path d="M418 118h44v14h-12v-8h-10"/></g>' +
+        '<circle cx="122" cy="102" r="10" fill="#9b6bff" opacity=".8"/><path d="M122 112v34" stroke="#9b6bff" stroke-width="3"/>' +
+        '<circle cx="496" cy="86" r="10" fill="#ffc94d" opacity=".85"/><path d="M496 96v30" stroke="#ffc94d" stroke-width="3"/></svg>';
+    },
+    millionaire: function () {
+      return '<svg viewBox="0 0 620 200" class="hero-svg" role="presentation">' +
+        '<defs><radialGradient id="h-m1" cx=".5" cy=".1" r=".9"><stop offset="0" stop-color="#ffc94d" stop-opacity=".55"/><stop offset="1" stop-color="#ffc94d" stop-opacity="0"/></radialGradient>' +
+        '<linearGradient id="h-m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb03a"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs>' +
+        '<rect x="0" y="0" width="620" height="200" fill="url(#h-m1)"/>' +
+        '<path d="M120 0 L200 200 M500 0 L420 200" stroke="#ffc94d" stroke-width="3" opacity=".25"/>' +
+        '<ellipse cx="310" cy="150" rx="150" ry="26" fill="#0b1220" opacity=".55"/>' +
+        '<circle cx="310" cy="112" r="34" fill="url(#h-m2)"/>' +
+        '<text x="310" y="124" text-anchor="middle" font-family="Arial" font-size="34" font-weight="bold" fill="#3a2405">$</text>' +
+        '<g fill="#fff3e0" opacity=".9"><circle cx="248" cy="146" r="12"/><circle cx="372" cy="146" r="12"/></g>' +
+        '<g fill="none" stroke="#9b6bff" stroke-width="3" opacity=".8"><path d="M60 170h44M60 150h44M60 130h44"/></g>' +
+        '<g fill="none" stroke="#fff3e0" stroke-width="3" opacity=".6"><path d="M516 130h44M516 150h44M516 170h44"/></g></svg>';
+    },
+    mystery: function () {
+      return '<svg viewBox="0 0 620 200" class="hero-svg" role="presentation">' +
+        '<defs><linearGradient id="h-x1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b6bff"/><stop offset="1" stop-color="#5b3fb0"/></linearGradient>' +
+        '<linearGradient id="h-x2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc94d"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs>' +
+        '<g transform="translate(120 40)"><path d="M0 46 L60 14 L120 46 L60 78 Z" fill="url(#h-x1)" opacity=".95"/>' +
+        '<path d="M0 46 v54 L60 132 V78 Z" fill="#3d2a6b"/><path d="M120 46 v54 L60 132 V78 Z" fill="#4c3680"/>' +
+        '<path d="M60 14 L60 78" stroke="#0b1220" stroke-width="2" opacity=".4"/>' +
+        '<path d="M30 30 L30 116 M90 30 L90 116" stroke="url(#h-x2)" stroke-width="5" opacity=".9"/></g>' +
+        '<g transform="translate(360 66) scale(.78)"><path d="M0 46 L60 14 L120 46 L60 78 Z" fill="url(#h-x1)" opacity=".8"/>' +
+        '<path d="M0 46 v54 L60 132 V78 Z" fill="#33245c"/><path d="M120 46 v54 L60 132 V78 Z" fill="#402e70"/>' +
+        '<path d="M30 30 L30 116 M90 30 L90 116" stroke="url(#h-x2)" stroke-width="5" opacity=".75"/></g>' +
+        '<circle cx="96" cy="34" r="8" fill="#ffc94d" opacity=".9"/><circle cx="500" cy="52" r="6" fill="#ff8a3d" opacity=".9"/>' +
+        '<circle cx="470" cy="150" r="5" fill="#fff3e0" opacity=".6"/><circle cx="540" cy="120" r="4" fill="#fff3e0" opacity=".5"/></svg>';
+    },
+    missing: function () {
+      return '<svg viewBox="0 0 620 200" class="hero-svg" role="presentation">' +
+        '<defs><linearGradient id="h-w1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ffc94d"/></linearGradient></defs>' +
+        '<rect x="40" y="40" width="360" height="120" rx="16" fill="#101a2c" stroke="#3d5480" stroke-width="2"/>' +
+        '<g fill="url(#h-w1)"><rect x="66" y="68" width="70" height="10" rx="5"/><rect x="146" y="68" width="44" height="10" rx="5"/>' +
+        '<rect x="200" y="68" width="58" height="10" rx="5"/></g>' +
+        '<g fill="#fff3e0" opacity=".55"><rect x="66" y="92" width="52" height="10" rx="5"/><rect x="128" y="92" width="86" height="10" rx="5"/></g>' +
+        '<rect x="226" y="88" width="72" height="18" rx="9" fill="none" stroke="#ffc94d" stroke-width="2.5" stroke-dasharray="6 4"/>' +
+        '<g fill="#fff3e0" opacity=".35"><rect x="66" y="116" width="40" height="10" rx="5"/><rect x="116" y="116" width="64" height="10" rx="5"/>' +
+        '<rect x="190" y="116" width="34" height="10" rx="5"/></g>' +
+        '<g transform="translate(452 46)"><circle cx="52" cy="52" r="46" fill="none" stroke="#9b6bff" stroke-width="3" opacity=".85"/>' +
+        '<path d="M52 52 V22 M52 52 l22 14" stroke="#ffc94d" stroke-width="4" stroke-linecap="round"/><circle cx="52" cy="52" r="5" fill="#ffc94d"/></g>' +
+        '<circle cx="430" cy="164" r="7" fill="#ff8a3d" opacity=".8"/></svg>';
+    }
+  };
+
+  function trophy() {
+    return '<svg viewBox="0 0 64 64" role="presentation"><defs><linearGradient id="tr1" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0" stop-color="#ffc94d"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs>' +
+      '<path d="M20 12h24v10a12 12 0 0 1-24 0z" fill="url(#tr1)"/>' +
+      '<path d="M20 15h-6a6 6 0 0 0 6 8M44 15h6a6 6 0 0 1-6 8" fill="none" stroke="#ffc94d" stroke-width="2.5"/>' +
+      '<rect x="29" y="34" width="6" height="10" fill="#ffb03a"/><rect x="20" y="44" width="24" height="6" rx="3" fill="#ff8a3d"/>' +
+      '<path d="M14 50h36" stroke="#9b6bff" stroke-width="3" stroke-linecap="round" opacity=".8"/></svg>';
+  }
+
+  function hero(id) {
+    var fn = ART[id] || ART.picture;
+    return '<div class="setup-hero">' + fn() + '</div>';
+  }
+
   /* ============================== SETUP ============================== */
   var MODES = [
     { id: 'private', name: 'Private', note: '1 student, solo run' },
@@ -87,7 +177,9 @@
 
     host.innerHTML =
       '<div class="setup">' +
+        hero(game.id) +
         '<div class="setup-head">' +
+          '<span class="kicker">DR. LANGUAGES · grammar games</span>' +
           '<h1>' + esc(game.name) + '</h1>' +
           '<p class="lead">' + esc(game.tagline) + '</p>' +
         '</div>' +
@@ -522,6 +614,7 @@
     host.innerHTML =
       '<div class="results">' +
         '<div class="res-head">' +
+          '<div class="res-mark" aria-hidden="true">' + trophy() + '</div>' +
           '<span class="kicker">' + esc(opts.gameName || '') + ' · results</span>' +
           '<h1>' + (stats.accuracy >= 80 ? 'Sharp work.' : stats.accuracy >= 50 ? 'Good run.' : 'Session complete.') + '</h1>' +
           '<p class="res-sub">' + stats.correct + ' correct out of ' + stats.answered + ' answered in ' + U.fmtClock(stats.seconds) + '.</p>' +
