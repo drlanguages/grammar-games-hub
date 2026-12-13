@@ -12,6 +12,34 @@
   var cfg = null, qapi = null, guessing = false, guessUsed = false, finished = false;
   var updateRing = null;
 
+  /* scene pictures live in assets/images/scenes; the manifest names them */
+  var IMAGES = [];
+  (function loadImages() {
+    fetch('../assets/images/scenes/manifest.json', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (list) {
+        if (!Array.isArray(list) || !list.length) return;
+        var ready = [];
+        var left = list.length;
+        list.forEach(function (entry) {
+          var img = new Image();
+          img.onload = function () { ready.push(entry); if (--left === 0) IMAGES = ready; };
+          img.onerror = function () { if (--left === 0) IMAGES = ready; };
+          img.src = '../assets/images/scenes/' + entry.file;
+        });
+      })
+      .catch(function () {});
+  })();
+
+  function pickScene(item) {
+    if (!IMAGES.length) return window.DLG_SCENES.forItem(item);
+    var pick = IMAGES[Math.floor(Math.random() * IMAGES.length)];
+    return {
+      id: pick.id, label: pick.name, speaking: pick.speaking, photo: true,
+      svg: '<img class="scene-img" src="../assets/images/scenes/' + pick.file + '" alt="' + pick.name.replace(/"/g, '') + '">'
+    };
+  }
+
   var SPEC = {
     name: 'Picture Reveal',
     tagline: 'Answer grammar questions to lift the tiles. Guess the picture early for a bonus, then finish with a speaking challenge.',
@@ -34,7 +62,7 @@
       items: res.items, players: cfg.players, mode: cfg.mode, seconds: cfg.seconds
     });
     UI.sound.set(cfg.sound !== false);
-    scene = window.DLG_SCENES.forItem(res.items[0]);
+    scene = pickScene(res.items[0]);
 
     var perCorrect = Math.max(1, Math.ceil(24 / Math.max(4, session.items.length)));
     GAME.perCorrect = perCorrect;
@@ -174,8 +202,12 @@
   function openGuess() {
     if (guessUsed || guessing) return;
     guessing = true;
-    var labels = Object.keys(window.DLG_SCENES.all).map(function (k) { return { id: k, label: window.DLG_SCENES.all[k].label }; });
-    var others = U.shuffle(labels.filter(function (l) { return l.id !== scene.id; })).slice(0, 3);
+    var labels = IMAGES.length
+      ? IMAGES.map(function (e) { return { id: e.id, label: e.name }; })
+      : Object.keys(window.DLG_SCENES.all).map(function (k) { return { id: k, label: window.DLG_SCENES.all[k].label }; });
+    var seenLabels = {}, uniqLabels = [];
+    labels.forEach(function (l) { if (!seenLabels[l.label]) { seenLabels[l.label] = 1; uniqLabels.push(l); } });
+    var others = U.shuffle(uniqLabels.filter(function (l) { return l.label !== scene.label; })).slice(0, 3);
     var opts = U.shuffle(others.concat([{ id: scene.id, label: scene.label }]));
     var m = document.createElement('div');
     m.className = 'guess-modal open';
@@ -193,7 +225,7 @@
       m.remove(); guessing = false; guessUsed = true;
       var gb = document.getElementById('guessBtn');
       if (gb) { gb.disabled = true; gb.textContent = 'Guess used'; }
-      if (picked === scene.id) {
+      if (picked === scene.id || opts.filter(function(o){return o.id===picked;})[0] && opts.filter(function(o){return o.id===picked;})[0].label === scene.label) {
         session.award(200, 'picture guessed');
         while (revealed < 24) { tileEls[revealOrder[revealed]].classList.add('off'); revealed++; }
         document.getElementById('revealWrap').classList.add('solved');
