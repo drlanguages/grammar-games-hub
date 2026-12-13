@@ -99,48 +99,48 @@
   /* wall art per room, drawn so each room reads as a different place */
   var WALL = {
     cellar: '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice">' +
-      '<g stroke="rgba(255,255,255,.07)" stroke-width="2" fill="none">' +
+      '<g stroke="rgba(27,42,74,.12)" stroke-width="2" fill="none">' +
       '<path d="M0 60h800M0 120h800M0 180h800M0 240h800M0 300h800"/>' +
       '<path d="M80 60v60M240 60v60M400 60v60M560 60v60M720 60v60M160 120v60M320 120v60M480 120v60M640 120v60M80 180v60M240 180v60M400 180v60M560 180v60M720 180v60"/></g>' +
-      '<rect x="300" y="40" width="200" height="140" rx="6" fill="#0a1c24" stroke="rgba(255,255,255,.12)" stroke-width="3"/>' +
-      '<g stroke="rgba(150,220,255,.35)" stroke-width="5"><path d="M330 40v140M400 40v140M470 40v140"/><path d="M300 90h200M300 140h200"/></g>' +
-      '<path d="M0 200h120v22H0z" fill="rgba(255,255,255,.06)"/>' +
-      '<circle cx="380" cy="110" r="58" fill="rgba(150,220,255,.08)"/></svg>',
+      '<rect x="300" y="40" width="200" height="140" rx="6" fill="#EAF4FF" stroke="rgba(27,42,74,.16)" stroke-width="3"/>' +
+      '<g stroke="rgba(57,133,247,.35)" stroke-width="5"><path d="M330 40v140M400 40v140M470 40v140"/><path d="M300 90h200M300 140h200"/></g>' +
+      '<path d="M0 200h120v22H0z" fill="rgba(57,133,247,.12)"/>' +
+      '<circle cx="380" cy="110" r="58" fill="rgba(57,133,247,.10)"/></svg>',
     library: '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice">' +
-      '<g fill="rgba(255,255,255,.05)"><rect x="40" y="30" width="240" height="300" rx="6"/><rect x="320" y="30" width="240" height="300" rx="6"/><rect x="600" y="30" width="170" height="300" rx="6"/></g>' +
-      '<g fill="rgba(255,201,77,.22)">' +
+      '<g fill="rgba(57,133,247,.10)"><rect x="40" y="30" width="240" height="300" rx="6"/><rect x="320" y="30" width="240" height="300" rx="6"/><rect x="600" y="30" width="170" height="300" rx="6"/></g>' +
+      '<g fill="rgba(245,166,35,.35)">' +
       '<rect x="56" y="52" width="14" height="70"/><rect x="76" y="62" width="12" height="60"/><rect x="94" y="46" width="16" height="76"/><rect x="116" y="58" width="12" height="64"/>' +
       '<rect x="150" y="50" width="14" height="72"/><rect x="170" y="66" width="12" height="56"/><rect x="188" y="54" width="16" height="68"/>' +
       '<rect x="336" y="58" width="14" height="64"/><rect x="356" y="48" width="12" height="74"/><rect x="374" y="64" width="16" height="58"/>' +
       '<rect x="616" y="54" width="14" height="70"/><rect x="636" y="64" width="12" height="60"/><rect x="654" y="50" width="16" height="74"/></g>' +
-      '<g fill="rgba(58,160,255,.16)">' +
+      '<g fill="rgba(57,133,247,.22)">' +
       '<rect x="56" y="150" width="14" height="80"/><rect x="76" y="164" width="12" height="66"/><rect x="94" y="142" width="16" height="88"/><rect x="116" y="158" width="12" height="72"/>' +
       '<rect x="336" y="152" width="14" height="78"/><rect x="356" y="166" width="12" height="64"/><rect x="374" y="146" width="16" height="84"/>' +
       '<rect x="616" y="158" width="14" height="72"/><rect x="636" y="148" width="12" height="82"/></g>' +
-      '<g fill="rgba(155,107,255,.16)"><rect x="56" y="250" width="14" height="60"/><rect x="76" y="262" width="12" height="48"/><rect x="94" y="244" width="16" height="66"/>' +
+      '<g fill="rgba(134,87,232,.2)"><rect x="56" y="250" width="14" height="60"/><rect x="76" y="262" width="12" height="48"/><rect x="94" y="244" width="16" height="66"/>' +
       '<rect x="336" y="252" width="14" height="58"/><rect x="356" y="244" width="12" height="66"/></g></svg>',
     lab: '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice">' +
-      '<rect x="120" y="40" width="360" height="180" rx="8" fill="#0e1a2e" stroke="rgba(111,240,209,.28)" stroke-width="3"/>' +
-      '<g stroke="rgba(111,240,209,.35)" stroke-width="2" fill="none"><path d="M150 80h300M150 120h240M150 160h280"/></g>' +
-      '<g fill="rgba(155,107,255,.25)"><path d="M560 220V140h26v80z"/><rect x="548" y="150" width="50" height="14" rx="4"/></g>' +
-      '<g fill="rgba(111,240,209,.2)"><path d="M620 220V150h22v70z"/><rect x="610" y="160" width="42" height="12" rx="4"/></g>' +
-      '<rect x="0" y="250" width="800" height="18" rx="4" fill="rgba(255,255,255,.06)"/>' +
-      '<g fill="rgba(255,255,255,.05)"><rect x="90" y="268" width="16" height="90"/><rect x="690" y="268" width="16" height="90"/></g></svg>',
+      '<rect x="120" y="40" width="360" height="180" rx="8" fill="#F2FBF6" stroke="rgba(50,184,120,.3)" stroke-width="3"/>' +
+      '<g stroke="rgba(50,184,120,.38)" stroke-width="2" fill="none"><path d="M150 80h300M150 120h240M150 160h280"/></g>' +
+      '<g fill="rgba(134,87,232,.28)"><path d="M560 220V140h26v80z"/><rect x="548" y="150" width="50" height="14" rx="4"/></g>' +
+      '<g fill="rgba(50,184,120,.24)"><path d="M620 220V150h22v70z"/><rect x="610" y="160" width="42" height="12" rx="4"/></g>' +
+      '<rect x="0" y="250" width="800" height="18" rx="4" fill="rgba(57,133,247,.12)"/>' +
+      '<g fill="rgba(57,133,247,.10)"><rect x="90" y="268" width="16" height="90"/><rect x="690" y="268" width="16" height="90"/></g></svg>',
     attic: '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice">' +
-      '<path d="M0 0h800v40L0 150z" fill="rgba(255,255,255,.05)"/>' +
+      '<path d="M0 0h800v40L0 150z" fill="rgba(57,133,247,.10)"/>' +
       '<g stroke="rgba(255,255,255,.1)" stroke-width="10" fill="none"><path d="M120 20v200M680 20v200M400 60v160"/><path d="M120 120h560"/></g>' +
-      '<g fill="rgba(255,201,77,.14)"><rect x="180" y="220" width="110" height="90" rx="6"/><rect x="300" y="250" width="90" height="60" rx="6"/></g>' +
-      '<g stroke="rgba(255,255,255,.18)" stroke-width="3" fill="none"><path d="M600 0v90"/><circle cx="600" cy="104" r="14" fill="rgba(255,201,77,.35)"/></g>' +
-      '<circle cx="600" cy="104" r="46" fill="rgba(255,201,77,.07)"/></svg>',
+      '<g fill="rgba(245,166,35,.24)"><rect x="180" y="220" width="110" height="90" rx="6"/><rect x="300" y="250" width="90" height="60" rx="6"/></g>' +
+      '<g stroke="rgba(27,42,74,.18)" stroke-width="3" fill="none"><path d="M600 0v90"/><circle cx="600" cy="104" r="14" fill="rgba(255,201,77,.35)"/></g>' +
+      '<circle cx="600" cy="104" r="46" fill="rgba(245,166,35,.12)"/></svg>',
     vault: '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice">' +
-      '<g fill="none" stroke="rgba(255,255,255,.07)" stroke-width="3">' +
+      '<g fill="none" stroke="rgba(27,42,74,.12)" stroke-width="3">' +
       '<rect x="40" y="30" width="330" height="220" rx="10"/><rect x="430" y="30" width="330" height="220" rx="10"/></g>' +
-      '<g fill="rgba(255,201,77,.14)">' +
+      '<g fill="rgba(245,166,35,.24)">' +
       '<circle cx="60" cy="50" r="5"/><circle cx="350" cy="50" r="5"/><circle cx="60" cy="230" r="5"/><circle cx="350" cy="230" r="5"/>' +
       '<circle cx="450" cy="50" r="5"/><circle cx="740" cy="50" r="5"/><circle cx="450" cy="230" r="5"/><circle cx="740" cy="230" r="5"/></g>' +
-      '<circle cx="600" cy="140" r="70" fill="none" stroke="rgba(255,201,77,.3)" stroke-width="8"/>' +
-      '<circle cx="600" cy="140" r="44" fill="none" stroke="rgba(255,201,77,.18)" stroke-width="6"/>' +
-      '<path d="M600 96v44l30 18" stroke="rgba(255,201,77,.45)" stroke-width="6" fill="none"/></svg>'
+      '<circle cx="600" cy="140" r="70" fill="none" stroke="rgba(245,166,35,.45)" stroke-width="8"/>' +
+      '<circle cx="600" cy="140" r="44" fill="none" stroke="rgba(245,166,35,.3)" stroke-width="6"/>' +
+      '<path d="M600 96v44l30 18" stroke="rgba(245,166,35,.6)" stroke-width="6" fill="none"/></svg>'
   };
 
   /* ---------------- room rendering ---------------- */
