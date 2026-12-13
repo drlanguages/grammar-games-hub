@@ -166,11 +166,11 @@
     if (roomIdx >= rooms.length) return startBoss();
     var room = rooms[roomIdx];
     var objs = room.items.map(function (it, i) {
-      return '<button class="object' + (room.solved[i] ? ' solved' : '') + '" data-p="' + i + '" type="button" style="margin-bottom:' + (i % 2 ? 16 : 0) + 'px">' +
+      return '<button class="object' + (room.solved[i] ? ' solved' : '') + '" data-p="' + i + '" type="button" style="' + (SLOTS[i] || SLOTS[0]) + '">' +
         '<span class="ico">' + icon(OBJECTS[i % OBJECTS.length].icon) + '</span>' +
         '<span class="tag">' + (room.solved[i] ? 'Solved' : OBJECTS[i % OBJECTS.length].label) + '</span></button>';
     }).join('');
-    var clue = '<button class="object clue' + (room.clueOpen ? ' solved' : '') + '" data-clue="1" type="button">' +
+    var clue = '<button class="object clue' + (room.clueOpen ? ' solved' : '') + '" data-clue="1" type="button" style="' + (SLOTS[room.items.length] || SLOTS[3]) + '">' +
       '<span class="ico">' + icon('plant') + '</span><span class="tag">' + (room.clueOpen ? 'Clue read' : 'Something is hidden') + '</span></button>';
     var allSolved = room.solved.every(Boolean);
 
@@ -183,6 +183,13 @@
     }).join('');
     var lock = '<span class="door-lock"><svg viewBox="0 0 24 24" width="12" height="12"><rect x="5" y="10" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>';
 
+    var SLOTS = [
+      'left:5%;top:14%',
+      'left:13%;bottom:14%',
+      'left:33%;bottom:8%',
+      'left:48%;top:12%',
+      'left:63%;top:26%'
+    ];
     stage.innerHTML =
       '<div class="esc-wrap">' +
         '<div class="room" data-env="' + room.env.id + '">' +
@@ -194,7 +201,7 @@
             }).join('') + '</div>' +
           '</div>' +
           '<div class="room-stage">' +
-            '<div class="wall-art">' + (WALL[room.env.id] || WALL.vault) + '</div>' +
+            '<div class="scene-wrap">' + (window.DLG_STAGES ? window.DLG_STAGES.escape(room.env.id) : (WALL[room.env.id] || WALL.vault)) + '</div>' +
             '<div class="glow"></div><div class="dust">' + dust + '</div>' +
             objs + clue +
             '<button class="door ' + (allSolved ? 'ready' : '') + '" id="doorBtn" type="button">' +
