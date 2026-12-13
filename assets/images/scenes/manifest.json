@@ -1,0 +1,146 @@
+[
+ {
+  "file": "scene-01.jpg",
+  "id": "kitchen",
+  "name": "a kitchen",
+  "speaking": "Describe the kitchen: what is on the counter, what has just been cooked, and who is doing the washing up."
+ },
+ {
+  "file": "scene-02.jpg",
+  "id": "airport",
+  "name": "an airport terminal",
+  "speaking": "You are at this airport. Explain your journey so far, what happens next, and what you are worried about."
+ },
+ {
+  "file": "scene-03.jpg",
+  "id": "train-station",
+  "name": "a train station",
+  "speaking": "Describe the station and the people waiting. Where is the train going, and who is meeting whom?"
+ },
+ {
+  "file": "scene-04.jpg",
+  "id": "office",
+  "name": "an office",
+  "speaking": "Describe the office: what the people are doing, how the desks are arranged, and one thing you would change."
+ },
+ {
+  "file": "scene-05.jpg",
+  "id": "cafe",
+  "name": "a cafe",
+  "speaking": "Describe the cafe and the customers. Order something for two people and explain why you chose it."
+ },
+ {
+  "file": "scene-06.jpg",
+  "id": "market",
+  "name": "a street market",
+  "speaking": "Describe the market: the stalls, the prices, the people. What would you buy and why?"
+ },
+ {
+  "file": "scene-07.jpg",
+  "id": "library",
+  "name": "a library",
+  "speaking": "Describe the library and the reader in it. Talk about a book you would look for here."
+ },
+ {
+  "file": "scene-08.jpg",
+  "id": "garden",
+  "name": "a garden",
+  "speaking": "Describe the garden in this picture. What grows here, and what needs doing this weekend?"
+ },
+ {
+  "file": "scene-09.jpg",
+  "id": "beach",
+  "name": "a beach",
+  "speaking": "Describe the beach scene. Talk about a day you spent somewhere like this."
+ },
+ {
+  "file": "scene-10.jpg",
+  "id": "hospital",
+  "name": "a hospital corridor",
+  "speaking": "Describe the corridor and the people in it. Explain what you would say to a friend who is waiting here."
+ },
+ {
+  "file": "scene-11.jpg",
+  "id": "gym",
+  "name": "a gym",
+  "speaking": "Describe the gym and what the people are training. Talk about exercise you do or would like to start."
+ },
+ {
+  "file": "scene-12.jpg",
+  "id": "museum",
+  "name": "a museum hall",
+  "speaking": "Describe the museum hall. Choose one object you can see and explain why it is important."
+ },
+ {
+  "file": "scene-13.jpg",
+  "id": "classroom",
+  "name": "a classroom",
+  "speaking": "Describe the classroom: the board, the desks, the students. Talk about a lesson you remember."
+ },
+ {
+  "file": "scene-14.jpg",
+  "id": "restaurant",
+  "name": "a restaurant",
+  "speaking": "Describe the restaurant and its tables. Recommend a dish and explain who you would bring here."
+ },
+ {
+  "file": "scene-15.jpg",
+  "id": "hotel-lobby",
+  "name": "a hotel lobby",
+  "speaking": "You have just arrived at this hotel. Check in, describe the lobby, and ask one question about the stay."
+ },
+ {
+  "file": "scene-16.jpg",
+  "id": "supermarket",
+  "name": "a supermarket",
+  "speaking": "Describe the supermarket aisle. Explain your shopping list and how you decide what to buy."
+ },
+ {
+  "file": "scene-17.jpg",
+  "id": "park",
+  "name": "a park",
+  "speaking": "Describe the park in this picture. Talk about what people do there at the weekend."
+ },
+ {
+  "file": "scene-18.jpg",
+  "id": "cinema",
+  "name": "a cinema",
+  "speaking": "Describe the cinema. Talk about the last film you saw and whether you would recommend it."
+ },
+ {
+  "file": "scene-19.jpg",
+  "id": "bakery",
+  "name": "a bakery",
+  "speaking": "Describe the bakery and everything on the shelves. Explain how you would order for a class party."
+ },
+ {
+  "file": "scene-20.jpg",
+  "id": "bus-stop",
+  "name": "a bus stop",
+  "speaking": "Describe the bus stop and the people waiting. Explain the fastest way across town from here."
+ },
+ {
+  "file": "scene-21.jpg",
+  "id": "pharmacy",
+  "name": "a pharmacy",
+  "speaking": "Describe the pharmacy counter. Explain what you would say if you felt unwell on holiday."
+ },
+ {
+  "file": "scene-22.jpg",
+  "id": "stadium",
+  "name": "a stadium",
+  "speaking": "Describe the stadium and the crowd. Talk about a match you watched and how it ended."
+ },
+ {
+  "file": "scene-23.jpg",
+  "id": "apartment",
+  "name": "an apartment",
+  "speaking": "Describe this apartment room by room. Explain what makes a home comfortable for you."
+ },
+ {
+  "file": "scene-24.jpg",
+  "id": "harbour",
+  "name": "a harbour",
+  "speaking": "Describe the harbour and the boats. Talk about the town around it and what it must be like in winter."
+ }
+]
