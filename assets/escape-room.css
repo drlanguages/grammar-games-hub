@@ -163,3 +163,13 @@ body[data-game="escape"]{--accent:#8657E8}
   .room-stage .object .ico{width:clamp(64px,17vw,86px);height:clamp(64px,17vw,86px);border-radius:18px}
   .room-stage .object .tag{font-size:10.5px}
 }
+/* mobile: two clean columns of objects, door alone at the bottom */
+@media (max-width:760px){
+  .room-stage .object[data-p="0"]{left:5% !important;top:12% !important;bottom:auto !important}
+  .room-stage .object[data-p="1"]{left:54% !important;top:12% !important;bottom:auto !important}
+  .room-stage .object[data-p="2"]{left:5% !important;top:36% !important;bottom:auto !important}
+  .room-stage .object[data-p="3"]{left:54% !important;top:36% !important;bottom:auto !important}
+  .room-stage .object[data-clue]{left:5% !important;top:60% !important;bottom:auto !important}
+  .room-stage{padding-bottom:150px}
+  .door{bottom:10px}
+}
