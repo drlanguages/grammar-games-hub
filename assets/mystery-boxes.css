@@ -8,7 +8,7 @@ body[data-game="mystery"]{--accent:#FF796C}
   background:#fff;font-size:12.5px;font-weight:800;color:var(--ink2);transition:.2s}
 .scard.on{border-color:#FF796C;color:var(--ink);background:var(--peach);box-shadow:0 0 0 1px #FF796C inset}
 .scard b{color:#B9761A}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.6vw,16px)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.6vw,16px);max-width:min(100%,720px);margin-inline:auto}
 .box{position:relative;aspect-ratio:1/1;border:0;background:transparent;cursor:pointer;perspective:800px;padding:0}
 .cube{position:absolute;inset:0;border-radius:18px;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.3,1)}
 .box .body3d{position:absolute;inset:0;border-radius:18px;
