@@ -123,3 +123,11 @@ h1,.tag{font-size:clamp(26px,4.6vw,46px);font-weight:900;letter-spacing:-.02em;m
   .desc{font-size:13px}
   .brand-txt em{letter-spacing:.22em}
 }
+
+/* title hierarchy: the brand is the headline, the tagline sits under it */
+.brand{margin-bottom:14px}
+.brand-txt{font-size:clamp(19px,2.5vw,27px);letter-spacing:.1em}
+.brand-txt em{font-size:clamp(10.5px,1.15vw,12.5px);letter-spacing:.4em;color:var(--blue);font-weight:800}
+p.tag{font-size:clamp(17px,2.2vw,24px);font-weight:800;color:var(--ink2);letter-spacing:-.01em;
+  background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--ink2);
+  -webkit-text-fill-color:currentColor;margin:0 auto 10px;max-width:760px;line-height:1.3}
