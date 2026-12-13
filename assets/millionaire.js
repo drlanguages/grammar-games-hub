@@ -108,6 +108,7 @@
     var turn = session.players.length > 1 ? '<p class="qnote" style="text-align:center;margin:0 0 10px;font-weight:900;color:var(--accent)">' + U.esc(session.player().name) + ' \u2014 your turn</p>' : '';
     var stem = item.definition ? '<span class="quote">\u201c' + U.esc(item.definition) + '\u201d</span>' : UI.markBlanks(item.stem || item.question || '');
     host.className = 'qstage';
+    delete host.dataset.locked;
     host.innerHTML = turn +
       '<p class="mil-qlead">Question ' + (rung + 1) + ' of ' + session.items.length + ' \u00b7 for ' + PRIZES[rung].toLocaleString() + '</p>' +
       '<p class="mil-stem">' + stem + '</p>' +
