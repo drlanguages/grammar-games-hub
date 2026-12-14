@@ -85,23 +85,23 @@
       texture(e.motif, A) +
 
       '<g stroke="' + A + '" fill="none">' +
-      '<path d="M0 58H1000" stroke-opacity=".16" stroke-width="3"/>' +
-      '<path d="M0 212H1000" stroke-opacity=".26" stroke-width="5"/>' +
-      '<path d="M0 226H1000" stroke-opacity=".14" stroke-width="2"/>' +
+      '<path d="M0 58H1000" stroke-opacity=".22" stroke-width="3"/>' +
+      '<path d="M0 212H1000" stroke-opacity=".32" stroke-width="5"/>' +
+      '<path d="M0 226H1000" stroke-opacity=".2" stroke-width="2"/>' +
       '</g>' +
-      '<g stroke="' + A + '" stroke-opacity=".13" stroke-width="2">' +
+      '<g stroke="' + A + '" stroke-opacity=".2" stroke-width="2">' +
       '<path d="M90 226V352M180 226V352M270 226V352M360 226V352M450 226V352M540 226V352M630 226V352M720 226V352M810 226V352M900 226V352"/>' +
       '</g>' +
 
       '<rect x="0" y="350" width="1000" height="16" fill="' + A + '" opacity=".2"/>' +
       '<rect x="0" y="366" width="1000" height="194" fill="url(#' + id + '-floor)"/>' +
-      '<g stroke="' + A + '" stroke-opacity=".22" stroke-width="2">' +
+      '<g stroke="' + A + '" stroke-opacity=".28" stroke-width="2">' +
       '<path d="M0 366H1000M120 560L330 366M400 560L470 366M600 560L530 366M880 560L670 366"/>' +
       '<path d="M0 430H1000" stroke-opacity=".13"/><path d="M0 500H1000" stroke-opacity=".11"/>' +
       '<path d="M0 548H1000" stroke-opacity=".1"/></g>' +
 
-      '<path d="M296 424 L648 424 L716 528 L228 528Z" fill="' + A + '" opacity=".13"/>' +
-      '<path d="M310 432 L636 432 L694 520 L252 520Z" fill="none" stroke="' + A + '" stroke-opacity=".26" stroke-width="3"/>' +
+      '<path d="M296 424 L648 424 L716 528 L228 528Z" fill="' + A + '" opacity=".17"/>' +
+      '<path d="M310 432 L636 432 L694 520 L252 520Z" fill="none" stroke="' + A + '" stroke-opacity=".38" stroke-width="3"/>' +
       '<g stroke="' + W + '" stroke-opacity=".3" stroke-width="3" fill="none">' +
       '<path d="M330 440l28 32-28 32-28-32z"/><path d="M596 440l28 32-28 32-28-32z"/></g>' +
 
@@ -112,8 +112,8 @@
       '<path d="M628 266 L560 560 L860 560 L796 266Z" fill="url(#' + id + '-beam)" opacity=".45"/>' +
       '<rect x="616" y="262" width="192" height="12" rx="5" fill="#fff" opacity=".9"/>' +
       '<rect x="616" y="262" width="192" height="12" rx="5" fill="none" stroke="' + A + '" stroke-opacity=".3" stroke-width="2"/>' +
-      '<path d="M606 74h34v192h-34z" fill="' + A + '" opacity=".14"/>' +
-      '<path d="M784 74h34v192h-34z" fill="' + A + '" opacity=".14"/>' +
+      '<path d="M606 74h34v192h-34z" fill="' + A + '" opacity=".22"/>' +
+      '<path d="M784 74h34v192h-34z" fill="' + A + '" opacity=".22"/>' +
       '</g>' +
 
       '<g fill="#fff" stroke="' + A + '" stroke-opacity=".45" stroke-width="4">' +
@@ -126,7 +126,7 @@
       '<rect x="884" y="136" width="62" height="6" rx="3"/><rect x="884" y="150" width="44" height="6" rx="3"/><rect x="884" y="164" width="54" height="6" rx="3"/></g>' +
 
       '<g><circle cx="326" cy="118" r="27" fill="#fff" opacity=".95"/>' +
-      '<circle cx="326" cy="118" r="27" fill="none" stroke="' + A + '" stroke-opacity=".4" stroke-width="4"/>' +
+      '<circle cx="326" cy="118" r="27" fill="none" stroke="' + A + '" stroke-opacity=".55" stroke-width="4"/>' +
       '<path d="M326 118V100M326 118l13 9" stroke="' + A + '" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/></g>' +
 
       '<rect x="352" y="120" width="230" height="10" rx="4" fill="' + A + '" opacity=".35"/>' +
@@ -137,7 +137,7 @@
       '<rect x="514" y="96" width="12" height="24" rx="2"/><rect x="532" y="88" width="14" height="32" rx="2"/></g>' +
 
       '<g><rect x="10" y="236" width="150" height="112" rx="8" fill="#fff" opacity=".9"/>' +
-      '<rect x="10" y="236" width="150" height="112" rx="8" fill="none" stroke="' + A + '" stroke-opacity=".35" stroke-width="3"/>' +
+      '<rect x="10" y="236" width="150" height="112" rx="8" fill="none" stroke="' + A + '" stroke-opacity=".48" stroke-width="3"/>' +
       '<path d="M14 272H156M14 308H156" stroke="' + A + '" stroke-opacity=".28" stroke-width="3"/>' +
       '<g fill="' + W + '" opacity=".7"><rect x="24" y="244" width="10" height="26" rx="2"/><rect x="38" y="248" width="9" height="22" rx="2"/>' +
       '<rect x="51" y="242" width="12" height="28" rx="2"/></g>' +
