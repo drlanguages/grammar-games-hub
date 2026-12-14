@@ -1,0 +1,220 @@
+/* MR BA7R ENGLISH ACADEMY identity layer
+   Palette sampled from the academy's own PDF sheets:
+   page gradient #073569 -> #194ca7, white cards, blue #1c6eee,
+   teal #17aaa0, gold #d5931e on #fff7e4, green #2e9e63 on #e9f6ef,
+   chips #f2f7fd, ink #0a3a72. Loaded last so it wins the cascade. */
+
+:root{
+  --brand-navy-900:#062f60;
+  --brand-navy-800:#073569;
+  --brand-navy-700:#0b3d79;
+  --brand-navy-600:#194ca7;
+  --brand-blue:#1c6eee;
+  --brand-blue-deep:#194ca7;
+  --brand-teal:#17aaa0;
+  --brand-gold:#d5931e;
+  --brand-gold-bg:#fff7e4;
+  --brand-gold-ink:#a96a12;
+  --brand-green:#2e9e63;
+  --brand-green-bg:#e9f6ef;
+  --brand-red:#d64c3f;
+  --brand-red-bg:#fcecec;
+  --brand-chip:#f2f7fd;
+  --brand-chip-2:#e2f6f4;
+  --brand-ink:#0a3a72;
+  --brand-ink2:#3b5a86;
+  --brand-ink3:#7d93b3;
+  --brand-line:rgba(9,59,118,.14);
+  --brand-line-2:rgba(9,59,118,.3);
+  --brand-font:"Poppins","Cairo",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+
+  /* remap the shared tokens the older stylesheets read */
+  --bg:#eef4fc; --bg2:#fff7e4; --panel:#fff; --panel2:#f2f7fd;
+  --ink:#0a3a72; --ink2:#3b5a86; --ink3:#7d93b3;
+  --blue:#1c6eee; --blue2:#194ca7; --purple:#194ca7; --gold:#d5931e; --gold2:#b9761a;
+  --green:#2e9e63; --red:#d64c3f; --pink:#17aaa0; --teal:#17aaa0;
+  --sky:#f2f7fd; --lav:#eaf1fb; --mint:#e9f6ef; --cream:#fff7e4; --peach:#fff1e6;
+  --line:rgba(9,59,118,.14); --line2:rgba(9,59,118,.3);
+  --glass:rgba(255,255,255,.92);
+  --accent:#1c6eee; --accent2:#194ca7;
+  --font:var(--brand-font);
+}
+
+/* ---------------- page: the navy gradient sheet ---------------- */
+body{
+  background:
+    radial-gradient(900px 520px at 82% -6%, rgba(28,110,238,.34) 0%, transparent 62%),
+    radial-gradient(760px 480px at 4% 104%, rgba(23,170,160,.18) 0%, transparent 64%),
+    linear-gradient(180deg,var(--brand-navy-800) 0%,var(--brand-navy-700) 46%,var(--brand-navy-600) 100%) !important;
+  background-attachment:fixed !important;
+  color:var(--brand-ink);
+  font-family:var(--brand-font);
+}
+.orb,.grid-tex{display:none !important}
+
+/* ---------------- hub ---------------- */
+.shell{max-width:1160px}
+.head{margin-bottom:clamp(22px,3vw,34px)}
+.brand{display:inline-flex;align-items:center;gap:14px}
+.mark{
+  width:clamp(50px,5vw,60px);height:clamp(50px,5vw,60px);border-radius:50% !important;
+  background:#fff !important;color:var(--brand-navy-800) !important;
+  font-weight:800;letter-spacing:.02em;font-size:clamp(15px,1.6vw,18px);
+  box-shadow:0 0 0 4px rgba(255,255,255,.22), 0 14px 30px -16px rgba(0,0,0,.6) !important;
+}
+.brand-txt{color:#fff !important;text-align:left;font-weight:800;letter-spacing:.14em}
+.brand-txt em{color:#9fd0ff !important;letter-spacing:.34em;font-weight:700}
+p.tag{
+  background:none !important;-webkit-text-fill-color:currentColor !important;
+  color:#fff !important;font-weight:700;letter-spacing:-.01em;
+  max-width:780px;margin:6px auto 10px;
+}
+p.tag::after{
+  content:"";display:block;width:96px;height:4px;border-radius:99px;margin:14px auto 0;
+  background:linear-gradient(90deg,var(--brand-teal),var(--brand-blue));
+}
+.lede{color:rgba(255,255,255,.82) !important;font-size:clamp(13.5px,1.5vw,16px)}
+.note{color:rgba(255,255,255,.7) !important}
+.note b,.note strong{color:#fff}
+
+.cards{gap:clamp(14px,1.8vw,20px)}
+.card{
+  background:#fff !important;border:0 !important;border-radius:22px !important;
+  box-shadow:0 26px 60px -34px rgba(2,20,45,.75) !important;
+  padding:clamp(16px,2vw,22px) !important;
+}
+.card::before{background:radial-gradient(420px 220px at 12% -20%, var(--accent-soft,rgba(28,110,238,.12)), transparent 70%) !important}
+.card::after{
+  left:0 !important;right:auto !important;top:14px !important;bottom:14px !important;height:auto !important;width:5px !important;
+  border-radius:0 6px 6px 0 !important;
+  background:var(--accent,var(--brand-blue)) !important;opacity:1 !important;
+}
+.card:hover,.card:focus-visible{
+  transform:translateY(-5px) !important;
+  box-shadow:0 34px 64px -30px rgba(2,20,45,.85) !important;
+  outline:none;
+}
+.card-1{--accent:#1c6eee;--accent-soft:rgba(28,110,238,.1);--tile:#f2f7fd}
+.card-2{--accent:#194ca7;--accent-soft:rgba(25,76,167,.1);--tile:#eaf1fb}
+.card-3{--accent:#d5931e;--accent-soft:rgba(213,147,30,.12);--tile:#fff7e4}
+.card-4{--accent:#d64c3f;--accent-soft:rgba(214,76,63,.1);--tile:#fcecec}
+.card-5{--accent:#17aaa0;--accent-soft:rgba(23,170,160,.12);--tile:#e9f6ef}
+.art{border-radius:16px !important;background:var(--tile) !important;border:0 !important}
+.kicker{color:var(--accent,var(--brand-blue)) !important}
+.name{color:var(--brand-ink) !important;font-weight:700 !important;letter-spacing:-.015em}
+.desc{color:var(--brand-ink2) !important}
+.pill{background:var(--brand-chip) !important;border:0 !important;color:var(--brand-ink2) !important}
+.play{
+  background:var(--accent,var(--brand-blue)) !important;border-radius:999px !important;
+  box-shadow:0 12px 22px -14px rgba(2,20,45,.7) !important;font-weight:700 !important;
+}
+.strip{margin-top:clamp(22px,3vw,32px)}
+.stat{
+  background:rgba(255,255,255,.12) !important;border:1px solid rgba(255,255,255,.2) !important;
+  border-radius:16px !important;box-shadow:none !important;
+}
+.stat b{color:#fff !important}
+.stat span{color:rgba(255,255,255,.72) !important}
+
+/* hub footer strip, like the page footer on the sheets */
+.acad-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-top:clamp(26px,3.4vw,40px);padding:14px 4px 0;
+  border-top:1px solid rgba(255,255,255,.18);
+  color:rgba(255,255,255,.72);font-size:12px;font-weight:600;letter-spacing:.06em;
+}
+.acad-foot b{color:#fff;font-weight:700;letter-spacing:.18em}
+
+/* ---------------- game shell top bar ---------------- */
+#top{
+  background:linear-gradient(180deg,rgba(6,47,96,.96),rgba(7,53,105,.9)) !important;
+  border-bottom:1px solid rgba(255,255,255,.16) !important;
+  box-shadow:0 10px 26px -22px rgba(0,0,0,.9) !important;
+  backdrop-filter:blur(14px);
+}
+.home{background:rgba(255,255,255,.14) !important;border:1px solid rgba(255,255,255,.28) !important;color:#fff !important}
+.home:hover{background:#fff !important;color:var(--brand-navy-800) !important}
+.top-brand{color:rgba(255,255,255,.66) !important;letter-spacing:.3em !important}
+.top-game{color:#fff !important;font-weight:700 !important}
+.pill-mini{background:rgba(255,255,255,.14) !important;border:1px solid rgba(255,255,255,.3) !important;color:#fff !important}
+.ghost-btn{background:rgba(255,255,255,.12) !important;border:1px solid rgba(255,255,255,.3) !important;color:#fff !important}
+.ghost-btn:hover{background:#fff !important;color:var(--brand-navy-800) !important}
+
+/* ---------------- setup + cards ---------------- */
+.setup-head h1{
+  background:none !important;-webkit-text-fill-color:currentColor !important;
+  color:#fff !important;font-weight:700 !important;letter-spacing:-.02em;
+}
+.lead{color:rgba(255,255,255,.8) !important}
+.kicker{color:#9fd0ff !important}
+.setup-grid{
+  background:#fff !important;border:0 !important;border-radius:20px !important;
+  box-shadow:0 30px 66px -40px rgba(2,20,45,.85) !important;
+}
+.lbl{
+  color:var(--brand-ink3) !important;
+  border-left:4px solid var(--brand-blue);padding-left:9px;border-radius:2px;
+}
+.chip{
+  background:var(--brand-chip) !important;border:1px solid transparent !important;color:var(--brand-ink2) !important;
+  border-radius:10px !important;font-weight:600 !important;
+}
+.chip:hover{background:#e6effc !important;color:var(--brand-ink) !important;border-color:transparent !important}
+.chip.on{
+  background:var(--brand-blue) !important;color:#fff !important;
+  box-shadow:0 12px 22px -16px rgba(28,110,238,.9) !important;font-weight:600 !important;
+}
+select,.name-input{background:var(--brand-chip) !important;border:1px solid transparent !important;border-radius:10px !important;color:var(--brand-ink) !important;font-weight:600 !important}
+select:focus,.name-input:focus{border-color:var(--brand-blue) !important;outline:none}
+.toggle{background:var(--brand-chip) !important;border:1px solid transparent !important;border-radius:10px !important;color:var(--brand-ink2) !important;font-weight:600 !important}
+.primary-btn{
+  background:var(--brand-blue) !important;border-radius:999px !important;
+  font-weight:700 !important;letter-spacing:.01em;
+  box-shadow:0 16px 30px -16px rgba(28,110,238,.95) !important;
+  padding:13px 30px !important;
+}
+.primary-btn:hover{background:#1a63d6 !important}
+.pool-info b{color:var(--brand-ink2) !important}
+.pool-info.ok b{color:var(--brand-green) !important}
+.pool-info.warn b{color:var(--brand-gold) !important}
+.pool-info.bad b{color:var(--brand-red) !important}
+
+/* ---------------- question card ---------------- */
+.qcard{
+  background:#fff !important;border:0 !important;border-radius:20px !important;
+  box-shadow:0 30px 66px -40px rgba(2,20,45,.85) !important;
+}
+.qlead{
+  color:var(--brand-blue) !important;
+  border-left:4px solid var(--brand-blue);padding-left:9px;border-radius:2px;
+}
+.qstem{color:var(--brand-ink) !important;font-weight:600 !important}
+.qstem .blank{color:var(--brand-gold) !important;border-bottom-color:var(--brand-gold) !important}
+.qstem .quote{color:var(--brand-ink2) !important}
+.opt{
+  background:var(--brand-chip) !important;border:1.5px solid transparent !important;
+  border-radius:11px !important;color:var(--brand-ink) !important;font-weight:600 !important;
+}
+.opt:hover{background:#e6effc !important;border-color:var(--brand-blue) !important}
+.opt .letter{background:#fff !important;border:1px solid var(--brand-line) !important;color:var(--brand-blue) !important;border-radius:8px !important}
+.opt.right{background:var(--brand-green-bg) !important;border-color:var(--brand-green) !important;color:#14523a !important}
+.opt.right .letter{background:var(--brand-green) !important;color:#fff !important;border-color:transparent !important}
+.opt.bad{background:var(--brand-red-bg) !important;border-color:var(--brand-red) !important;color:#8c2b22 !important}
+.opt.bad .letter{background:var(--brand-red) !important;color:#fff !important;border-color:transparent !important}
+.qcard.locked .opt:not(.right):not(.bad):hover{background:var(--brand-chip) !important;border-color:transparent !important}
+.explain{
+  background:var(--brand-gold-bg) !important;border:0 !important;
+  border-left:5px solid var(--brand-gold) !important;border-radius:10px !important;
+  color:#5a4318 !important;font-weight:500;
+}
+.explain b{color:var(--brand-gold-ink) !important}
+
+/* ---------------- shared bits ---------------- */
+.teacher-panel{background:#fff !important;border:1px solid var(--brand-line) !important;border-radius:16px !important}
+.stage{max-width:1120px}
+.qfoot{color:var(--brand-ink2)}
+
+@media (max-width:520px){
+  .card::after{top:10px !important;bottom:10px !important;width:4px !important}
+  .brand-txt{letter-spacing:.1em}
+}
