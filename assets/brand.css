@@ -291,3 +291,18 @@ select:focus,.name-input:focus{border-color:var(--dl-brick) !important;outline:n
 .opt-w.bad{background:var(--dl-red-bg) !important;border-color:var(--dl-red) !important;color:#8c2b22 !important}
 .box .body3d{background:linear-gradient(160deg,#fff,#fdf6f0 60%,#fbeae2) !important;border-color:var(--dl-line) !important}
 .box .lid{background:linear-gradient(160deg,#fff8f4,#fbeae2) !important;border-color:var(--dl-line) !important}
+
+/* per-game accent, so object icons, door frames and labels use the Dr. Languages palette */
+body[data-game="picture"]{--accent:#c04b2b;--accent2:#0f1720}
+body[data-game="escape"]{--accent:#c04b2b;--accent2:#0f1720}
+body[data-game="millionaire"]{--accent:#b47519;--accent2:#8a5a2b}
+body[data-game="mystery"]{--accent:#8f2b1f;--accent2:#c04b2b}
+body[data-game="missing"]{--accent:#146b47;--accent2:#0f1720}
+.object .ico{color:var(--accent) !important}
+.object:hover .ico{border-color:var(--accent) !important;box-shadow:0 14px 26px -18px rgba(15,23,32,.4) !important}
+.door-handle{background:var(--accent) !important}
+.door-frame{border-color:rgba(192,75,43,.3) !important;background:linear-gradient(160deg,#fdf6ef,#f3e6d8) !important}
+.door-panel{background:linear-gradient(160deg,#fff,#fbf3ea) !important;border-color:var(--dl-line) !important}
+.key.got{border-color:var(--dl-amber) !important;color:#6b4610 !important;background:linear-gradient(150deg,#f7e0b6,#d9a94e) !important}
+.room-dot.on{background:var(--dl-brick) !important}
+.room-num{color:var(--dl-brick) !important}
