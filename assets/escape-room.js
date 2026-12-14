@@ -102,7 +102,7 @@
       '<g stroke="rgba(27,42,74,.12)" stroke-width="2" fill="none">' +
       '<path d="M0 60h800M0 120h800M0 180h800M0 240h800M0 300h800"/>' +
       '<path d="M80 60v60M240 60v60M400 60v60M560 60v60M720 60v60M160 120v60M320 120v60M480 120v60M640 120v60M80 180v60M240 180v60M400 180v60M560 180v60M720 180v60"/></g>' +
-      '<rect x="300" y="40" width="200" height="140" rx="6" fill="#EAF4FF" stroke="rgba(27,42,74,.16)" stroke-width="3"/>' +
+      '<rect x="300" y="40" width="200" height="140" rx="6" fill="#F7EFE3" stroke="rgba(27,42,74,.16)" stroke-width="3"/>' +
       '<g stroke="rgba(57,133,247,.35)" stroke-width="5"><path d="M330 40v140M400 40v140M470 40v140"/><path d="M300 90h200M300 140h200"/></g>' +
       '<path d="M0 200h120v22H0z" fill="rgba(57,133,247,.12)"/>' +
       '<circle cx="380" cy="110" r="58" fill="rgba(57,133,247,.10)"/></svg>',
@@ -120,7 +120,7 @@
       '<g fill="rgba(134,87,232,.2)"><rect x="56" y="250" width="14" height="60"/><rect x="76" y="262" width="12" height="48"/><rect x="94" y="244" width="16" height="66"/>' +
       '<rect x="336" y="252" width="14" height="58"/><rect x="356" y="244" width="12" height="66"/></g></svg>',
     lab: '<svg viewBox="0 0 800 400" preserveAspectRatio="xMidYMid slice">' +
-      '<rect x="120" y="40" width="360" height="180" rx="8" fill="#F2FBF6" stroke="rgba(50,184,120,.3)" stroke-width="3"/>' +
+      '<rect x="120" y="40" width="360" height="180" rx="8" fill="#F3F8F4" stroke="rgba(50,184,120,.3)" stroke-width="3"/>' +
       '<g stroke="rgba(50,184,120,.38)" stroke-width="2" fill="none"><path d="M150 80h300M150 120h240M150 160h280"/></g>' +
       '<g fill="rgba(134,87,232,.28)"><path d="M560 220V140h26v80z"/><rect x="548" y="150" width="50" height="14" rx="4"/></g>' +
       '<g fill="rgba(50,184,120,.24)"><path d="M620 220V150h22v70z"/><rect x="610" y="160" width="42" height="12" rx="4"/></g>' +
