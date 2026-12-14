@@ -315,3 +315,8 @@ html body[data-game="mystery"]{--accent:#8f2b1f !important;--accent2:#c04b2b !im
 html body[data-game="missing"]{--accent:#146b47 !important;--accent2:#0f1720 !important;--blue:#146b47 !important;--purple:#0f1720 !important}
 html body{--ink:#0f1720;--ink2:#3b4657;--ink3:#7d8a95}
 .chip.on{background:linear-gradient(140deg,var(--dl-brick),var(--dl-brick-deep)) !important;border-color:transparent !important;color:#fff !important}
+
+/* warm the picture-reveal tile grid (was pale blue) */
+.tile{background:linear-gradient(150deg,#f8f1e6 0%,#eddfcc 55%,#e0d0bb 100%) !important;border:1px solid #e4ded4 !important;box-shadow:inset 0 1px 0 #fffdf9 !important}
+.tile img{border-radius:8px}
+.pcard{border-color:#e4ded4 !important}
