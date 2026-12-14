@@ -93,6 +93,15 @@
       var t = document.createElement('div');
       t.className = 'tile';
       t.style.setProperty('--rot', ((i % 5) * 8 - 16) + 'deg');
+      t.style.cursor = 'pointer';
+      t.addEventListener('click', function () {
+        if (finished || guessing || revealed >= 24 || !session) return;
+        var k = tileEls.indexOf(this), pos = revealOrder.indexOf(k);
+        if (this.classList.contains('off') || this.classList.contains('flip')) return;
+        /* lift this exact tile: swap it into the next reveal slot */
+        revealOrder[pos] = revealOrder[revealed]; revealOrder[revealed] = k;
+        liftTiles(1);
+      });
       tiles.appendChild(t);
       tileEls.push(t);
     }
