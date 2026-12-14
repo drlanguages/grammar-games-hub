@@ -182,8 +182,8 @@
     var wrap = document.getElementById('revealWrap');
     if (!wrap) return;
     var f = Math.max(0, 1 - revealed / 24);
-    wrap.style.setProperty('--rb', (10 * Math.pow(f, 1.6)).toFixed(1) + 'px');
-    wrap.style.setProperty('--rs', (1 + 0.04 * f).toFixed(3));
+    wrap.style.setProperty('--rb', (4 * Math.pow(f, 1.6)).toFixed(1) + 'px');
+    wrap.style.setProperty('--rs', (1 + 0.01 * f).toFixed(3));
   }
 
   function revealAll() {
@@ -264,6 +264,8 @@
   function finish() {
     if (finished) return;
     finished = true;
+    revealAll();
+    var _w = document.getElementById('revealWrap'); if (_w) { _w.style.removeProperty('--rb'); _w.style.removeProperty('--rs'); }
     if (updateRing) updateRing(0, 1);
     var sceneNow = scene;
     var m = document.createElement('div');
