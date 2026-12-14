@@ -6,14 +6,13 @@
   /* 01 Picture Reveal - board grows to the window, the question column stretches with it */
   body[data-game="picture"] .pr-layout{align-items:stretch}
   body[data-game="picture"] .reveal-wrap{aspect-ratio:auto;height:clamp(400px,calc(100dvh - 330px),780px)}
-  body[data-game="picture"] .pr-side{height:100%}
-  body[data-game="picture"] #qhost{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
+  body[data-game="picture"] .pr-side{height:100%;justify-content:center;gap:18px}
 
   /* 02 Escape the Grammar Room - the room fills the height */
   body[data-game="escape"] .room{min-height:clamp(520px,calc(100dvh - 232px),1200px)}
 
   /* 03 Millionaire Challenge - the question stage fills the height */
-  body[data-game="millionaire"] .qstage{min-height:clamp(320px,calc(100dvh - 350px),680px)}
+  body[data-game="millionaire"] .qstage{min-height:clamp(320px,calc(100dvh - 260px),700px)}
 
   /* 04 Mystery Boxes - larger boxes on tall desktops */
   body[data-game="mystery"] .grid{max-width:min(100%,840px)}
