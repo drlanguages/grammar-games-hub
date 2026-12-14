@@ -12,23 +12,23 @@
   var ENVS = {
     cellar: {
       wall: ['#E4F0FF', '#CFE3FF'], floor: ['#C6DAF7', '#AEC9EF'],
-      accent: '#3985F7', warm: '#FFC857', motif: 'stone'
+      accent: '#1C6EEE', warm: '#D5931E', motif: 'stone'
     },
     library: {
       wall: ['#FFF6E6', '#FFE7C2'], floor: ['#F3D9AE', '#E4C48F'],
-      accent: '#B9761A', warm: '#FF9F43', motif: 'wood'
+      accent: '#B9761A', warm: '#C4801A', motif: 'wood'
     },
     lab: {
       wall: ['#F4EFFF', '#E3D8FF'], floor: ['#D8CCFA', '#C4B4F0'],
-      accent: '#8657E8', warm: '#37C2B0', motif: 'tile'
+      accent: '#194CA7', warm: '#17AAA0', motif: 'tile'
     },
     attic: {
       wall: ['#FFF1EA', '#FFDCCB'], floor: ['#F5CDB9', '#E7B49C'],
-      accent: '#FF796C', warm: '#FFC857', motif: 'plank'
+      accent: '#D64C3F', warm: '#D5931E', motif: 'plank'
     },
     vault: {
       wall: ['#E8FAF1', '#CFF0E0'], floor: ['#BEE6D3', '#A6D9C2'],
-      accent: '#1F8B5A', warm: '#FFC857', motif: 'steel'
+      accent: '#1F8B5A', warm: '#D5931E', motif: 'steel'
     }
   };
 
@@ -134,8 +134,8 @@
       '<linearGradient id="' + id + '-2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1EBFF"/><stop offset="1" stop-color="#EAF4FF"/></linearGradient></defs>' +
       '<rect width="1000" height="420" fill="url(#' + id + '-2)"/>' +
       '<path d="M330 0 L250 420 L750 420 L670 0Z" fill="url(#' + id + ')"/>' +
-      '<g fill="#FFC857" opacity=".5"><circle cx="120" cy="60" r="9"/><circle cx="200" cy="34" r="6"/><circle cx="880" cy="54" r="9"/><circle cx="800" cy="30" r="6"/></g>' +
-      '<g fill="#8657E8" opacity=".22"><rect x="40" y="250" width="18" height="170" rx="9"/><rect x="942" y="250" width="18" height="170" rx="9"/></g>' +
+      '<g fill="#D5931E" opacity=".5"><circle cx="120" cy="60" r="9"/><circle cx="200" cy="34" r="6"/><circle cx="880" cy="54" r="9"/><circle cx="800" cy="30" r="6"/></g>' +
+      '<g fill="#194CA7" opacity=".22"><rect x="40" y="250" width="18" height="170" rx="9"/><rect x="942" y="250" width="18" height="170" rx="9"/></g>' +
       '<g fill="#1B2A4A" opacity=".10"><circle cx="150" cy="392" r="26"/><circle cx="230" cy="404" r="30"/><circle cx="760" cy="400" r="28"/><circle cx="850" cy="390" r="24"/></g>' +
       '<path d="M0 420 h1000 v-40 q-500 -50 -1000 0Z" fill="#FFFFFF" opacity=".55"/>' +
       '</svg>';
@@ -149,10 +149,10 @@
       '<stop offset="0" stop-color="#FFE7DE" stop-opacity=".95"/><stop offset="1" stop-color="#F7FBFF" stop-opacity="0"/></radialGradient></defs>' +
       '<rect width="1000" height="420" fill="#F7FBFF"/>' +
       '<rect width="1000" height="420" fill="url(#' + id + ')"/>' +
-      '<g fill="#FF796C" opacity=".12"><circle cx="90" cy="80" r="40"/><circle cx="910" cy="110" r="52"/></g>' +
-      '<g fill="#FFC857" opacity=".35"><circle cx="180" cy="60" r="7"/><circle cx="820" cy="48" r="8"/><circle cx="500" cy="30" r="6"/></g>' +
+      '<g fill="#D64C3F" opacity=".12"><circle cx="90" cy="80" r="40"/><circle cx="910" cy="110" r="52"/></g>' +
+      '<g fill="#D5931E" opacity=".35"><circle cx="180" cy="60" r="7"/><circle cx="820" cy="48" r="8"/><circle cx="500" cy="30" r="6"/></g>' +
       '<path d="M0 300 h1000 v120 H0Z" fill="#FFE9DF"/>' +
-      '<path d="M0 300 h1000" stroke="#FF796C" stroke-opacity=".25" stroke-width="4"/>' +
+      '<path d="M0 300 h1000" stroke="#D64C3F" stroke-opacity=".25" stroke-width="4"/>' +
       '</svg>';
   }
 
@@ -164,11 +164,11 @@
       '<stop offset="0" stop-color="#DFF7EA" stop-opacity=".95"/><stop offset="1" stop-color="#F7FBFF" stop-opacity="0"/></radialGradient></defs>' +
       '<rect width="1000" height="420" fill="#F7FBFF"/>' +
       '<rect width="1000" height="420" fill="url(#' + id + ')"/>' +
-      '<g stroke="#32B878" stroke-opacity=".18" stroke-width="2" fill="none">' +
+      '<g stroke="#2E9E63" stroke-opacity=".18" stroke-width="2" fill="none">' +
       '<path d="M0 90h1000M0 180h1000M0 270h1000M0 360h1000"/></g>' +
-      '<g fill="#3985F7" opacity=".18"><circle cx="110" cy="120" r="34"/><circle cx="900" cy="150" r="26"/></g>' +
-      '<g fill="#FFC857" opacity=".5"><circle cx="160" cy="330" r="8"/><circle cx="860" cy="320" r="6"/></g>' +
-      '<g stroke="#37C2B0" stroke-opacity=".35" stroke-width="3" fill="none">' +
+      '<g fill="#1C6EEE" opacity=".18"><circle cx="110" cy="120" r="34"/><circle cx="900" cy="150" r="26"/></g>' +
+      '<g fill="#D5931E" opacity=".5"><circle cx="160" cy="330" r="8"/><circle cx="860" cy="320" r="6"/></g>' +
+      '<g stroke="#17AAA0" stroke-opacity=".35" stroke-width="3" fill="none">' +
       '<circle cx="860" cy="86" r="30"/><path d="M860 66v22l16 10"/></g>' +
       '</svg>';
   }
