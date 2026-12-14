@@ -1,63 +1,63 @@
 /* DR. LANGUAGES identity layer
    Taken from his own Dr. Languages material (conversation / expression files and the
-   Dr. Languages site build): warm paper #f6f3ee, near-black ink #0f1720, hairline
-   #e4ded4, brick accent #c04b2b, amber #b47519 on #fdf3e0, forest #146b47 on #e6f5ee,
-   brick-red #c0392b on #fdecea, Georgia serif headings over a system sans body.
+   Dr. Languages site build): warm paper #faf7f0, near-black ink #302f35, hairline
+   #e7e0d3, brick accent #785d43, amber #d38b5f on #fbf1e7, forest #5e7a55 on #f0f4ef,
+   brick-red #9c5b45 on #f6ece7, Georgia serif headings over a system sans body.
    Loaded last on every page so it wins the cascade. */
 
 :root{
-  --dl-paper:#f6f3ee;
-  --dl-paper-2:#fbf9f5;
+  --dl-paper:#faf7f0;
+  --dl-paper-2:#fffdfa;
   --dl-card:#ffffff;
-  --dl-line:#e4ded4;
-  --dl-line-2:#cfc6b8;
-  --dl-ink:#0f1720;
-  --dl-ink-2:#3b4657;
-  --dl-muted:#7d8a95;
-  --dl-brick:#c04b2b;
-  --dl-brick-deep:#a33d22;
-  --dl-peach:#fdf1ec;
-  --dl-sand:#f7f3ec;
-  --dl-sand-2:#f1ece3;
-  --dl-amber:#b47519;
-  --dl-amber-bg:#fdf3e0;
-  --dl-amber-ink:#8a5a2b;
-  --dl-forest:#146b47;
-  --dl-forest-bg:#e6f5ee;
-  --dl-red:#c0392b;
-  --dl-red-bg:#fdecea;
-  --dl-teal:#2f6f6a;
-  --dl-serif:Georgia,"Times New Roman",serif;
+  --dl-line:#e7e0d3;
+  --dl-line-2:#d8cfc0;
+  --dl-ink:#302f35;
+  --dl-ink-2:#5a544c;
+  --dl-muted:#8a8078;
+  --dl-brick:#785d43;
+  --dl-brick-deep:#5f4935;
+  --dl-peach:#f0f4ef;
+  --dl-sand:#f4f1e9;
+  --dl-sand-2:#ece8dd;
+  --dl-amber:#d38b5f;
+  --dl-amber-bg:#fbf1e7;
+  --dl-amber-ink:#b06f45;
+  --dl-forest:#5e7a55;
+  --dl-forest-bg:#f0f4ef;
+  --dl-red:#9c5b45;
+  --dl-red-bg:#f6ece7;
+  --dl-teal:#6f8a7a;
+  --dl-serif:Arial,"Helvetica Neue",Helvetica,sans-serif;
   --dl-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 
   /* remap every shared token the older stylesheets read */
-  --bg:#f6f3ee; --bg2:#fdf3e0; --panel:#fff; --panel2:#f7f3ec;
-  --ink:#0f1720; --ink2:#3b4657; --ink3:#7d8a95;
-  --blue:#c04b2b; --blue2:#a33d22; --purple:#0f1720; --gold:#b47519; --gold2:#8a5a2b;
-  --green:#146b47; --red:#c0392b; --pink:#2f6f6a; --teal:#2f6f6a;
-  --sky:#f7f3ec; --lav:#f4efe7; --mint:#e6f5ee; --cream:#fdf3e0; --peach:#fdf1ec;
-  --line:#e4ded4; --line2:#cfc6b8;
+  --bg:#faf7f0; --bg2:#fbf1e7; --panel:#fff; --panel2:#f4f1e9;
+  --ink:#302f35; --ink2:#5a544c; --ink3:#8a8078;
+  --blue:#785d43; --blue2:#5f4935; --purple:#302f35; --gold:#d38b5f; --gold2:#b06f45;
+  --green:#5e7a55; --red:#9c5b45; --pink:#6f8a7a; --teal:#6f8a7a;
+  --sky:#f4f1e9; --lav:#f4efe7; --mint:#f0f4ef; --cream:#fbf1e7; --peach:#f0f4ef;
+  --line:#e7e0d3; --line2:#d8cfc0;
   --glass:rgba(255,255,255,.94);
-  --accent:#c04b2b; --accent2:#0f1720;
+  --accent:#785d43; --accent2:#302f35;
   --font:var(--dl-sans);
 
   /* legacy aliases still referenced by the older sheets */
-  --brand-navy-900:#0f1720; --brand-navy-800:#0f1720; --brand-navy-700:#3b4657; --brand-navy-600:#3b4657;
-  --brand-blue:#c04b2b; --brand-blue-deep:#a33d22; --brand-teal:#2f6f6a;
-  --brand-gold:#b47519; --brand-gold-bg:#fdf3e0; --brand-gold-ink:#8a5a2b;
-  --brand-green:#146b47; --brand-green-bg:#e6f5ee;
-  --brand-red:#c0392b; --brand-red-bg:#fdecea;
-  --brand-chip:#f7f3ec; --brand-chip-2:#e6f5ee;
-  --brand-ink:#0f1720; --brand-ink2:#3b4657; --brand-ink3:#7d8a95;
-  --brand-line:#e4ded4; --brand-line-2:#cfc6b8;
+  --brand-navy-900:#302f35; --brand-navy-800:#302f35; --brand-navy-700:#5a544c; --brand-navy-600:#5a544c;
+  --brand-blue:#785d43; --brand-blue-deep:#5f4935; --brand-teal:#6f8a7a;
+  --brand-gold:#d38b5f; --brand-gold-bg:#fbf1e7; --brand-gold-ink:#b06f45;
+  --brand-green:#5e7a55; --brand-green-bg:#f0f4ef;
+  --brand-red:#9c5b45; --brand-red-bg:#f6ece7;
+  --brand-chip:#f4f1e9; --brand-chip-2:#f0f4ef;
+  --brand-ink:#302f35; --brand-ink2:#5a544c; --brand-ink3:#8a8078;
+  --brand-line:#e7e0d3; --brand-line-2:#d8cfc0;
   --brand-font:var(--dl-sans);
 }
 
 /* ---------------- page: warm paper ---------------- */
 body{
   background:
-    radial-gradient(900px 520px at 84% -10%, rgba(192,75,43,.07) 0%, transparent 62%),
-    radial-gradient(760px 460px at 2% 104%, rgba(20,107,71,.06) 0%, transparent 64%),
+    radial-gradient(900px 520px at 84% -10%, rgba(120,93,67,.07) 0%, transparent 62%),
+    radial-gradient(760px 460px at 2% 104%, rgba(94,122,85,.06) 0%, transparent 64%),
     var(--dl-paper) !important;
   background-attachment:fixed !important;
   color:var(--dl-ink);
@@ -76,9 +76,9 @@ h1,h2,h3,.name,.setup-head h1,.qstem,.tag,.brand-txt,.room-name,.mb-turn,.prize-
 .brand{display:flex;align-items:center;gap:14px;justify-content:center}
 .mark{
   width:clamp(50px,5vw,58px);height:clamp(50px,5vw,58px);border-radius:14px !important;
-  background:var(--dl-ink) !important;color:#f7f3ec !important;
+  background:var(--dl-ink) !important;color:#f4f1e9 !important;
   font-family:var(--dl-serif);font-weight:700;font-size:clamp(16px,1.7vw,19px);
-  box-shadow:0 10px 24px -16px rgba(15,23,32,.55) !important;
+  box-shadow:0 10px 24px -16px rgba(48,47,53,.55) !important;
 }
 .brand-txt{color:var(--dl-ink) !important;text-align:left;letter-spacing:.08em;font-weight:700}
 .brand-txt em{color:var(--dl-muted) !important;letter-spacing:.24em;font-weight:600;font-style:normal;font-family:var(--dl-sans)}
@@ -98,7 +98,7 @@ p.tag::after{
 .cards{gap:clamp(14px,1.8vw,20px)}
 .card{
   background:var(--dl-card) !important;border:1px solid var(--dl-line) !important;border-radius:18px !important;
-  box-shadow:0 12px 30px -22px rgba(15,23,32,.28) !important;
+  box-shadow:0 12px 30px -22px rgba(48,47,53,.28) !important;
   padding:clamp(16px,2vw,22px) !important;
 }
 .card::before{background:none !important}
@@ -109,15 +109,15 @@ p.tag::after{
 }
 .card:hover,.card:focus-visible{
   transform:translateY(-3px) !important;
-  box-shadow:0 18px 40px -26px rgba(15,23,32,.4) !important;
+  box-shadow:0 18px 40px -26px rgba(48,47,53,.4) !important;
   border-color:var(--dl-line-2) !important;
   outline:none;
 }
-.card-1{--accent:#c04b2b;--accent-soft:rgba(192,75,43,.08);--tile:#fdf1ec}
-.card-2{--accent:#146b47;--accent-soft:rgba(20,107,71,.08);--tile:#e6f5ee}
-.card-3{--accent:#b47519;--accent-soft:rgba(180,117,25,.1);--tile:#fdf3e0}
-.card-4{--accent:#8f2b1f;--accent-soft:rgba(143,43,31,.08);--tile:#fbe9e5}
-.card-5{--accent:#2f6f6a;--accent-soft:rgba(47,111,106,.1);--tile:#e8f1f0}
+.card-1{--accent:#785d43;--accent-soft:rgba(120,93,67,.08);--tile:#f0f4ef}
+.card-2{--accent:#5e7a55;--accent-soft:rgba(94,122,85,.08);--tile:#f0f4ef}
+.card-3{--accent:#d38b5f;--accent-soft:rgba(211,139,95,.1);--tile:#fbf1e7}
+.card-4{--accent:#5f4935;--accent-soft:rgba(143,43,31,.08);--tile:#fbe9e5}
+.card-5{--accent:#6f8a7a;--accent-soft:rgba(47,111,106,.1);--tile:#e8f1f0}
 .art{border-radius:14px !important;background:var(--tile) !important;border:0 !important}
 .kicker{color:var(--accent,var(--dl-brick)) !important;letter-spacing:.2em}
 .name{color:var(--dl-ink) !important;font-weight:700 !important}
@@ -147,7 +147,7 @@ p.tag::after{
 #top{
   background:rgba(255,255,255,.94) !important;
   border-bottom:1px solid var(--dl-line) !important;
-  box-shadow:0 8px 22px -22px rgba(15,23,32,.5) !important;
+  box-shadow:0 8px 22px -22px rgba(48,47,53,.5) !important;
   backdrop-filter:blur(12px);
 }
 .home{background:#fff !important;border:1px solid var(--dl-line) !important;color:var(--dl-brick) !important}
@@ -167,7 +167,7 @@ p.tag::after{
 .kicker{color:var(--dl-brick) !important}
 .setup-grid{
   background:var(--dl-card) !important;border:1px solid var(--dl-line) !important;border-radius:18px !important;
-  box-shadow:0 12px 34px -26px rgba(15,23,32,.35) !important;
+  box-shadow:0 12px 34px -26px rgba(48,47,53,.35) !important;
 }
 .lbl{
   color:var(--dl-muted) !important;
@@ -188,7 +188,7 @@ select:focus,.name-input:focus{border-color:var(--dl-brick) !important;outline:n
 .primary-btn{
   background:var(--dl-brick) !important;border-radius:10px !important;
   font-weight:650 !important;letter-spacing:.01em;
-  box-shadow:0 10px 24px -16px rgba(192,75,43,.75) !important;
+  box-shadow:0 10px 24px -16px rgba(120,93,67,.75) !important;
   padding:13px 28px !important;
 }
 .primary-btn:hover{background:var(--dl-brick-deep) !important}
@@ -200,7 +200,7 @@ select:focus,.name-input:focus{border-color:var(--dl-brick) !important;outline:n
 /* ---------------- question card ---------------- */
 .qcard{
   background:var(--dl-card) !important;border:1px solid var(--dl-line) !important;border-radius:18px !important;
-  box-shadow:0 12px 34px -26px rgba(15,23,32,.35) !important;
+  box-shadow:0 12px 34px -26px rgba(48,47,53,.35) !important;
 }
 .qlead{
   color:var(--dl-brick) !important;
@@ -241,7 +241,7 @@ select:focus,.name-input:focus{border-color:var(--dl-brick) !important;outline:n
 .setup-hero{
   background:linear-gradient(165deg,#ffffff 0%,#fbf7f1 62%,#f6efe6 100%) !important;
   border:1px solid var(--dl-line) !important;
-  box-shadow:0 12px 34px -28px rgba(15,23,32,.35) !important;
+  box-shadow:0 12px 34px -28px rgba(48,47,53,.35) !important;
 }
 .speak-card{
   background:#fff !important;border:1px solid var(--dl-amber) !important;border-radius:18px !important;
@@ -258,7 +258,7 @@ select:focus,.name-input:focus{border-color:var(--dl-brick) !important;outline:n
 .pcard.on{background:#fff !important;border-color:var(--dl-brick) !important;box-shadow:0 0 0 1px var(--dl-brick) inset !important}
 .pcard b{color:var(--dl-amber-ink) !important}
 .streak{color:var(--dl-forest) !important}
-.reveal-wrap{border:1px solid var(--dl-line) !important;box-shadow:0 12px 34px -28px rgba(15,23,32,.35) !important}
+.reveal-wrap{border:1px solid var(--dl-line) !important;box-shadow:0 12px 34px -28px rgba(48,47,53,.35) !important}
 
 /* escape room: every room a warm tint of the same paper family */
 .room[data-env="cellar"]{--room-bg:linear-gradient(170deg,#fbf7f1 0%,#f3ece0 55%,#ece0cd 100%)!important;--wall:#efe3d1!important;--floor:#f4ebdd!important}
@@ -272,8 +272,8 @@ select:focus,.name-input:focus{border-color:var(--dl-brick) !important;outline:n
 .badge,.tag-pill{background:var(--dl-sand) !important;color:var(--dl-ink-2) !important}
 
 /* per-game surfaces warmed to the Dr. Languages paper family */
-.board{background:linear-gradient(165deg,#ffffff 0%,#fbf9f5 55%,#f1f8f2 100%) !important;border:1px solid var(--dl-line) !important}
-.qstage{background:linear-gradient(165deg,#ffffff 0%,#fdfaf4 60%,#fdf3e0 100%) !important;border:1px solid var(--dl-line) !important}
+.board{background:linear-gradient(165deg,#ffffff 0%,#fffdfa 55%,#f1f8f2 100%) !important;border:1px solid var(--dl-line) !important}
+.qstage{background:linear-gradient(165deg,#ffffff 0%,#fdfaf4 60%,#fbf1e7 100%) !important;border:1px solid var(--dl-line) !important}
 .mb-card{background:#fff !important;border:1px solid var(--dl-line) !important}
 .wm-p,.scard,.life,.word,.build-line,.keypad button,.esc-actions button,.esc-card{background:#fff !important;border-color:var(--dl-line) !important;color:var(--dl-ink) !important}
 .word.placed,.esc-actions .primary{background:var(--dl-sand) !important}
@@ -293,30 +293,62 @@ select:focus,.name-input:focus{border-color:var(--dl-brick) !important;outline:n
 .box .lid{background:linear-gradient(160deg,#fff8f4,#fbeae2) !important;border-color:var(--dl-line) !important}
 
 /* per-game accent, so object icons, door frames and labels use the Dr. Languages palette */
-body[data-game="picture"]{--accent:#c04b2b;--accent2:#0f1720}
-body[data-game="escape"]{--accent:#c04b2b;--accent2:#0f1720}
-body[data-game="millionaire"]{--accent:#b47519;--accent2:#8a5a2b}
-body[data-game="mystery"]{--accent:#8f2b1f;--accent2:#c04b2b}
-body[data-game="missing"]{--accent:#146b47;--accent2:#0f1720}
+body[data-game="picture"]{--accent:#785d43;--accent2:#302f35}
+body[data-game="escape"]{--accent:#785d43;--accent2:#302f35}
+body[data-game="millionaire"]{--accent:#d38b5f;--accent2:#b06f45}
+body[data-game="mystery"]{--accent:#5f4935;--accent2:#785d43}
+body[data-game="missing"]{--accent:#5e7a55;--accent2:#302f35}
 .object .ico{color:var(--accent) !important}
-.object:hover .ico{border-color:var(--accent) !important;box-shadow:0 14px 26px -18px rgba(15,23,32,.4) !important}
+.object:hover .ico{border-color:var(--accent) !important;box-shadow:0 14px 26px -18px rgba(48,47,53,.4) !important}
 .door-handle{background:var(--accent) !important}
-.door-frame{border-color:rgba(192,75,43,.3) !important;background:linear-gradient(160deg,#fdf6ef,#f3e6d8) !important}
+.door-frame{border-color:rgba(120,93,67,.3) !important;background:linear-gradient(160deg,#fdf6ef,#f3e6d8) !important}
 .door-panel{background:linear-gradient(160deg,#fff,#fbf3ea) !important;border-color:var(--dl-line) !important}
 .key.got{border-color:var(--dl-amber) !important;color:#6b4610 !important;background:linear-gradient(150deg,#f7e0b6,#d9a94e) !important}
 .room-dot.on{background:var(--dl-brick) !important}
 .room-num{color:var(--dl-brick) !important}
 
 /* hard overrides: page-level CSS files set --accent after brand.css loads, so win with specificity + !important */
-html body[data-game="picture"]{--accent:#c04b2b !important;--accent2:#a33d22 !important;--blue:#c04b2b !important;--purple:#a33d22 !important}
-html body[data-game="escape"]{--accent:#c04b2b !important;--accent2:#a33d22 !important;--blue:#c04b2b !important;--purple:#a33d22 !important}
-html body[data-game="millionaire"]{--accent:#b47519 !important;--accent2:#8a5a2b !important;--blue:#b47519 !important;--purple:#8a5a2b !important}
-html body[data-game="mystery"]{--accent:#8f2b1f !important;--accent2:#c04b2b !important;--blue:#8f2b1f !important;--purple:#c04b2b !important}
-html body[data-game="missing"]{--accent:#146b47 !important;--accent2:#0f1720 !important;--blue:#146b47 !important;--purple:#0f1720 !important}
-html body{--ink:#0f1720;--ink2:#3b4657;--ink3:#7d8a95}
+html body[data-game="picture"]{--accent:#785d43 !important;--accent2:#5f4935 !important;--blue:#785d43 !important;--purple:#5f4935 !important}
+html body[data-game="escape"]{--accent:#785d43 !important;--accent2:#5f4935 !important;--blue:#785d43 !important;--purple:#5f4935 !important}
+html body[data-game="millionaire"]{--accent:#d38b5f !important;--accent2:#b06f45 !important;--blue:#d38b5f !important;--purple:#b06f45 !important}
+html body[data-game="mystery"]{--accent:#5f4935 !important;--accent2:#785d43 !important;--blue:#5f4935 !important;--purple:#785d43 !important}
+html body[data-game="missing"]{--accent:#5e7a55 !important;--accent2:#302f35 !important;--blue:#5e7a55 !important;--purple:#302f35 !important}
+html body{--ink:#302f35;--ink2:#5a544c;--ink3:#8a8078}
 .chip.on{background:linear-gradient(140deg,var(--dl-brick),var(--dl-brick-deep)) !important;border-color:transparent !important;color:#fff !important}
 
 /* warm the picture-reveal tile grid (was pale blue) */
-.tile{background:linear-gradient(150deg,#f8f1e6 0%,#eddfcc 55%,#e0d0bb 100%) !important;border:1px solid #e4ded4 !important;box-shadow:inset 0 1px 0 #fffdf9 !important}
+.tile{background:linear-gradient(150deg,#f8f1e6 0%,#eddfcc 55%,#e0d0bb 100%) !important;border:1px solid #e7e0d3 !important;box-shadow:inset 0 1px 0 #fffdf9 !important}
 .tile img{border-radius:8px}
-.pcard{border-color:#e4ded4 !important}
+.pcard{border-color:#e7e0d3 !important}
+
+/* ---------- identity details taken from the conversation pages ---------- */
+/* brand lockup: brown caps, letterspaced, with the underscore line as in the PDF header */
+.mark{background:#785d43 !important;color:#faf7f0 !important;font-family:var(--dl-sans) !important;letter-spacing:.02em}
+.brand-txt{color:#785d43 !important;letter-spacing:.14em !important;font-weight:700;font-size:clamp(15px,1.7vw,19px)}
+.brand-txt em{color:#8a8078 !important;letter-spacing:.22em !important;font-weight:600;font-size:.66em;display:block;margin-top:3px}
+/* section eyebrow: "01 START HERE" style, caps with a hairline running to the right */
+.kicker,.eyebrow{
+  display:inline-flex;align-items:center;gap:12px;width:100%;
+  color:#8a8078 !important;font-family:var(--dl-sans) !important;
+  font-size:11.5px !important;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+}
+.kicker::after,.eyebrow::after{content:"";flex:1 1 auto;height:1px;background:#e7e0d3}
+/* topic title in caramel caps, like "CELEBRATIONS - CONVERSATION" */
+.tag::after{background:#d38b5f !important}
+h1,h2,h3,.name,.setup-head h1,.qstem,.room-name,.mb-turn,.prize-now,.brand-txt{font-family:var(--dl-sans) !important}
+/* cards: white with a caramel bar on the left, mint for the alternating side */
+.card{border-left:3px solid #d38b5f !important;border-radius:12px !important}
+.card-1{border-left-color:#785d43 !important}
+.card-2{border-left-color:#8aa27c !important}
+.card-3{border-left-color:#d38b5f !important}
+.card-4{border-left-color:#5f4935 !important}
+.card-5{border-left-color:#6f8a7a !important}
+.card:nth-child(even){background:#f0f4ef !important}
+/* footer: "Dr. Languages _ Mahmoud Darrag" left, meta right, above a beige rule */
+.acad-foot{
+  border-top:1px solid #e7e0d3 !important;padding-top:12px !important;
+  color:#8a8078 !important;font-family:var(--dl-sans) !important;font-size:12px !important;letter-spacing:.02em;
+}
+.acad-foot b{color:#785d43 !important;letter-spacing:.1em}
+/* setup / game chrome inherits the same quiet brown */
+.chip.on,.seg.on,.opt.on{background:#785d43 !important;border-color:#785d43 !important;color:#fff !important}
