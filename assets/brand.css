@@ -116,8 +116,8 @@ p.tag::after{
 .card-1{--accent:#785d43;--accent-soft:rgba(120,93,67,.08);--tile:#f0f4ef}
 .card-2{--accent:#5e7a55;--accent-soft:rgba(94,122,85,.08);--tile:#f0f4ef}
 .card-3{--accent:#d38b5f;--accent-soft:rgba(211,139,95,.1);--tile:#fbf1e7}
-.card-4{--accent:#5f4935;--accent-soft:rgba(143,43,31,.08);--tile:#fbe9e5}
-.card-5{--accent:#6f8a7a;--accent-soft:rgba(47,111,106,.1);--tile:#e8f1f0}
+.card-4{--accent:#5f4935;--accent-soft:rgba(111,64,48,.08);--tile:#f6ece7}
+.card-5{--accent:#6f8a7a;--accent-soft:rgba(63,85,64,.1);--tile:#e2ebdd}
 .art{border-radius:14px !important;background:var(--tile) !important;border:0 !important}
 .kicker{color:var(--accent,var(--dl-brick)) !important;letter-spacing:.2em}
 .name{color:var(--dl-ink) !important;font-weight:700 !important}
@@ -215,15 +215,15 @@ select:focus,.name-input:focus{border-color:var(--dl-brick) !important;outline:n
 }
 .opt:hover{background:var(--dl-peach) !important;border-color:var(--dl-brick) !important}
 .opt .letter{background:#fff !important;border:1px solid var(--dl-line) !important;color:var(--dl-brick) !important;border-radius:7px !important}
-.opt.right{background:var(--dl-forest-bg) !important;border-color:var(--dl-forest) !important;color:#0d4a31 !important}
+.opt.right{background:var(--dl-forest-bg) !important;border-color:var(--dl-forest) !important;color:#3f5540 !important}
 .opt.right .letter{background:var(--dl-forest) !important;color:#fff !important;border-color:transparent !important}
-.opt.bad{background:var(--dl-red-bg) !important;border-color:var(--dl-red) !important;color:#8c2b22 !important}
+.opt.bad{background:var(--dl-red-bg) !important;border-color:var(--dl-red) !important;color:#6f4030 !important}
 .opt.bad .letter{background:var(--dl-red) !important;color:#fff !important;border-color:transparent !important}
 .qcard.locked .opt:not(.right):not(.bad):hover{background:var(--dl-sand) !important;border-color:transparent !important}
 .explain{
   background:var(--dl-amber-bg) !important;border:0 !important;
   border-left:4px solid var(--dl-amber) !important;border-radius:8px !important;
-  color:#5c4318 !important;font-weight:500;
+  color:#8a5a38 !important;font-weight:500;
 }
 .explain b{color:var(--dl-amber-ink) !important}
 
@@ -248,7 +248,7 @@ select:focus,.name-input:focus{border-color:var(--dl-brick) !important;outline:n
 }
 .speak-card h3{color:var(--dl-amber-ink) !important}
 .speak-actions button{border:1px solid var(--dl-line-2) !important;background:#fff !important;color:var(--dl-ink) !important;border-radius:9px !important}
-.speak-actions button.good{background:var(--dl-forest-bg) !important;border-color:var(--dl-forest) !important;color:#0d4a31 !important}
+.speak-actions button.good{background:var(--dl-forest-bg) !important;border-color:var(--dl-forest) !important;color:#3f5540 !important}
 .speak-actions button.gold{background:var(--dl-amber-bg) !important;border-color:var(--dl-amber) !important;color:var(--dl-amber-ink) !important}
 .guess-card,.teacher-panel{background:#fff !important}
 .guess-opts button{background:var(--dl-sand) !important;border:1px solid transparent !important;border-radius:9px !important;color:var(--dl-ink) !important}
@@ -261,11 +261,11 @@ select:focus,.name-input:focus{border-color:var(--dl-brick) !important;outline:n
 .reveal-wrap{border:1px solid var(--dl-line) !important;box-shadow:0 12px 34px -28px rgba(48,47,53,.35) !important}
 
 /* escape room: every room a warm tint of the same paper family */
-.room[data-env="cellar"]{--room-bg:linear-gradient(170deg,#fbf7f1 0%,#f3ece0 55%,#ece0cd 100%)!important;--wall:#efe3d1!important;--floor:#f4ebdd!important}
-.room[data-env="library"]{--room-bg:linear-gradient(170deg,#fdf8ec 0%,#f8ecd3 55%,#f2e0bd 100%)!important;--wall:#f4e4c6!important;--floor:#faf1de!important}
+.room[data-env="cellar"]{--room-bg:linear-gradient(170deg,#fbf7f1 0%,#f3ece0 55%,#f6e4d3 100%)!important;--wall:#f6e4d3!important;--floor:#f4ebdd!important}
+.room[data-env="library"]{--room-bg:linear-gradient(170deg,#fdf8ec 0%,#f6e4d3 55%,#e8b892 100%)!important;--wall:#f6e4d3!important;--floor:#faf1de!important}
 .room[data-env="lab"]{--room-bg:linear-gradient(170deg,#f8f6f1 0%,#efe9df 55%,#e5dccd 100%)!important;--wall:#e9e0d2!important;--floor:#f2ece1!important}
-.room[data-env="attic"]{--room-bg:linear-gradient(170deg,#fdf2ec 0%,#f7e2d7 55%,#efd0c0 100%)!important;--wall:#f2d8c9!important;--floor:#faece4!important}
-.room[data-env="vault"]{--room-bg:linear-gradient(170deg,#f2f8f3 0%,#e3f0e7 55%,#d3e6da 100%)!important;--wall:#dcecdf!important;--floor:#eef7f0!important}
+.room[data-env="attic"]{--room-bg:linear-gradient(170deg,#fdf2ec 0%,#f7e2d7 55%,#e8b892 100%)!important;--wall:#f6e4d3!important;--floor:#faece4!important}
+.room[data-env="vault"]{--room-bg:linear-gradient(170deg,#f2f8f3 0%,#e2ebdd 55%,#e2ebdd 100%)!important;--wall:#e2ebdd!important;--floor:#f0f4ef!important}
 
 /* buttons and pills that the older sheets paint blue */
 .btn,.ghost,.next,.again,.btn-primary{border-radius:10px !important}
@@ -287,8 +287,8 @@ select:focus,.name-input:focus{border-color:var(--dl-brick) !important;outline:n
 .mil-opt.right{background:var(--dl-forest-bg) !important;border-color:var(--dl-forest) !important}
 .mil-opt.bad{background:var(--dl-red-bg) !important;border-color:var(--dl-red) !important}
 .opt-w{background:#fff !important;border-color:var(--dl-line) !important;color:var(--dl-ink) !important}
-.opt-w.right{background:var(--dl-forest-bg) !important;border-color:var(--dl-forest) !important;color:#0d4a31 !important}
-.opt-w.bad{background:var(--dl-red-bg) !important;border-color:var(--dl-red) !important;color:#8c2b22 !important}
+.opt-w.right{background:var(--dl-forest-bg) !important;border-color:var(--dl-forest) !important;color:#3f5540 !important}
+.opt-w.bad{background:var(--dl-red-bg) !important;border-color:var(--dl-red) !important;color:#6f4030 !important}
 .box .body3d{background:linear-gradient(160deg,#fff,#fdf6f0 60%,#fbeae2) !important;border-color:var(--dl-line) !important}
 .box .lid{background:linear-gradient(160deg,#fff8f4,#fbeae2) !important;border-color:var(--dl-line) !important}
 
@@ -301,9 +301,9 @@ body[data-game="missing"]{--accent:#5e7a55;--accent2:#302f35}
 .object .ico{color:var(--accent) !important}
 .object:hover .ico{border-color:var(--accent) !important;box-shadow:0 14px 26px -18px rgba(48,47,53,.4) !important}
 .door-handle{background:var(--accent) !important}
-.door-frame{border-color:rgba(120,93,67,.3) !important;background:linear-gradient(160deg,#fdf6ef,#f3e6d8) !important}
+.door-frame{border-color:rgba(120,93,67,.3) !important;background:linear-gradient(160deg,#fdf6ef,#f6e4d3) !important}
 .door-panel{background:linear-gradient(160deg,#fff,#fbf3ea) !important;border-color:var(--dl-line) !important}
-.key.got{border-color:var(--dl-amber) !important;color:#6b4610 !important;background:linear-gradient(150deg,#f7e0b6,#d9a94e) !important}
+.key.got{border-color:var(--dl-amber) !important;color:#8a5a38 !important;background:linear-gradient(150deg,#e8b892,#d38b5f) !important}
 .room-dot.on{background:var(--dl-brick) !important}
 .room-num{color:var(--dl-brick) !important}
 
@@ -317,7 +317,7 @@ html body{--ink:#302f35;--ink2:#5a544c;--ink3:#8a8078}
 .chip.on{background:linear-gradient(140deg,var(--dl-brick),var(--dl-brick-deep)) !important;border-color:transparent !important;color:#fff !important}
 
 /* warm the picture-reveal tile grid (was pale blue) */
-.tile{background:linear-gradient(150deg,#f8f1e6 0%,#eddfcc 55%,#e0d0bb 100%) !important;border:1px solid #e7e0d3 !important;box-shadow:inset 0 1px 0 #fffdf9 !important}
+.tile{background:linear-gradient(150deg,#f8f1e6 0%,#f6e4d3 55%,#e8b892 100%) !important;border:1px solid #e7e0d3 !important;box-shadow:inset 0 1px 0 #fffdf9 !important}
 .tile img{border-radius:8px}
 .pcard{border-color:#e7e0d3 !important}
 
