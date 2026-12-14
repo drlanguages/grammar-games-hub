@@ -11,23 +11,23 @@
 
   var ENVS = {
     cellar: {
-      wall: ['#FBF6EE', '#EFE3D1'], floor: ['#E9DAC4', '#DCC7AC'],
+      wall: ['#FBF6EE', '#f6e4d3'], floor: ['#e8b892', '#e8b892'],
       accent: '#785D43', warm: '#D38B5F', motif: 'stone'
     },
     library: {
-      wall: ['#FDF7EA', '#F5E6C9'], floor: ['#EBD6B0', '#D9BE93'],
+      wall: ['#FDF7EA', '#f6e4d3'], floor: ['#e8b892', '#e8b892'],
       accent: '#5F4935', warm: '#D38B5F', motif: 'wood'
     },
     lab: {
-      wall: ['#F8F5F0', '#EDE5D9'], floor: ['#E4D8C8', '#D3C4B0'],
+      wall: ['#F8F5F0', '#f6e4d3'], floor: ['#E4D8C8', '#D3C4B0'],
       accent: '#6F8A7A', warm: '#D38B5F', motif: 'tile'
     },
     attic: {
-      wall: ['#F0F4EF', '#F7DFD4'], floor: ['#E8CABA', '#D7B39E'],
+      wall: ['#F0F4EF', '#f6e4d3'], floor: ['#e8b892', '#e8b892'],
       accent: '#5F4935', warm: '#785D43', motif: 'plank'
     },
     vault: {
-      wall: ['#F2F8F3', '#DEEBE2'], floor: ['#D0E4D7', '#BAD4C3'],
+      wall: ['#F2F8F3', '#e2ebdd'], floor: ['#c3d3ba', '#c3d3ba'],
       accent: '#5E7A55', warm: '#D38B5F', motif: 'steel'
     }
   };
@@ -230,7 +230,7 @@
     var id = 'wm-stage';
     return '<svg class="stage-scene" viewBox="0 0 1000 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
       '<defs><radialGradient id="' + id + '" cx=".5" cy=".2" r=".85">' +
-      '<stop offset="0" stop-color="#DFF7EA" stop-opacity=".95"/><stop offset="1" stop-color="#FAF7F0" stop-opacity="0"/></radialGradient></defs>' +
+      '<stop offset="0" stop-color="#e2ebdd" stop-opacity=".95"/><stop offset="1" stop-color="#FAF7F0" stop-opacity="0"/></radialGradient></defs>' +
       '<rect width="1000" height="420" fill="#FAF7F0"/>' +
       '<rect width="1000" height="420" fill="url(#' + id + ')"/>' +
       '<g stroke="#5E7A55" stroke-opacity=".18" stroke-width="2" fill="none">' +
