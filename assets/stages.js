@@ -164,19 +164,8 @@
       '<g><path d="M600 512h52l-7-44h-38z" fill="' + W + '" opacity=".45"/>' +
       '<path d="M626 468c-14 0-22-12-24-24 12 0 22 8 24 24zM626 468c14 0 22-12 24-24-12 0-22 8-24 24zM626 468v-34" fill="none" stroke="' + A + '" stroke-opacity=".45" stroke-width="3"/></g>' +
 
-      '<g>' +
-      '<rect x="150" y="380" width="220" height="16" rx="6" fill="' + A + '" opacity=".55"/>' +
-      '<rect x="166" y="396" width="14" height="86" fill="' + A + '" opacity=".4"/>' +
-      '<rect x="340" y="396" width="14" height="86" fill="' + A + '" opacity=".4"/>' +
-      '<rect x="400" y="376" width="12" height="96" rx="5" fill="' + A + '" opacity=".4"/>' +
-      '<rect x="470" y="376" width="12" height="96" rx="5" fill="' + A + '" opacity=".4"/>' +
-      '<rect x="400" y="372" width="82" height="16" rx="6" fill="' + A + '" opacity=".5"/>' +
-      '<rect x="396" y="428" width="90" height="14" rx="6" fill="' + A + '" opacity=".5"/>' +
-      '<rect x="402" y="442" width="10" height="34" rx="4" fill="' + A + '" opacity=".32"/>' +
-      '<rect x="472" y="442" width="10" height="34" rx="4" fill="' + A + '" opacity=".32"/>' +
-      '</g>' +
 
-      '<g fill="#0A3A72" opacity=".08"><ellipse cx="260" cy="486" rx="150" ry="26"/>' +
+      '<g fill="#0A3A72" opacity=".08">' +
       '<ellipse cx="86" cy="352" rx="86" ry="12"/><ellipse cx="754" cy="516" rx="64" ry="12"/>' +
       '<ellipse cx="626" cy="518" rx="42" ry="10"/></g>' +
       '<rect x="0" y="0" width="1000" height="560" fill="url(#' + id + '-vign)"/>' +
