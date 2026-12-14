@@ -218,3 +218,33 @@ select:focus,.name-input:focus{border-color:var(--brand-blue) !important;outline
   .card::after{top:10px !important;bottom:10px !important;width:4px !important}
   .brand-txt{letter-spacing:.1em}
 }
+
+/* ---------------- round 2: setup hero, results, room tints ---------------- */
+.setup-hero{
+  background:linear-gradient(160deg,#ffffff 0%,#f2f7fd 62%,#eaf1fb 100%) !important;
+  border:1px solid var(--brand-line) !important;
+  box-shadow:0 26px 54px -40px rgba(2,20,45,.8) !important;
+}
+.speak-card{
+  background:#fff !important;border:1px solid var(--brand-gold) !important;border-radius:20px !important;
+}
+.speak-card h3{color:var(--brand-gold-ink) !important}
+.speak-actions button{border:1.5px solid var(--brand-line-2) !important;background:#fff !important;color:var(--brand-ink) !important;border-radius:999px !important}
+.speak-actions button.good{background:var(--brand-green-bg) !important;border-color:var(--brand-green) !important;color:#14523a !important}
+.speak-actions button.gold{background:var(--brand-gold-bg) !important;border-color:var(--brand-gold) !important;color:var(--brand-gold-ink) !important}
+.guess-card,.teacher-panel{background:#fff !important}
+.guess-opts button{background:var(--brand-chip) !important;border:1.5px solid transparent !important;border-radius:10px !important;color:var(--brand-ink) !important}
+.guess-btn{background:var(--brand-gold-bg) !important;border:1.5px solid var(--brand-gold) !important;color:var(--brand-gold-ink) !important;border-radius:999px !important;font-weight:700 !important}
+.hud{background:#fff !important;border:0 !important;border-radius:16px !important;box-shadow:0 20px 44px -36px rgba(2,20,45,.8) !important}
+.pcard{background:var(--brand-chip) !important;border:1px solid transparent !important;border-radius:10px !important}
+.pcard.on{background:#fff !important;border-color:var(--brand-blue) !important;box-shadow:0 0 0 1px var(--brand-blue) inset !important}
+.pcard b{color:var(--brand-gold-ink) !important}
+.streak{color:var(--brand-teal) !important}
+.reveal-wrap{border:0 !important;box-shadow:0 26px 54px -34px rgba(2,20,45,.8) !important}
+
+/* escape room: keep each room a tint of the same navy/blue family */
+.room[data-env="cellar"]{--room-bg:linear-gradient(170deg,#f4f9ff 0%,#dcebff 55%,#c8e0fb 100%)!important;--wall:#c2dcfb!important;--floor:#d9e9fb!important}
+.room[data-env="library"]{--room-bg:linear-gradient(170deg,#fffdf6 0%,#fff7e4 55%,#fdedcf 100%)!important;--wall:#f7e3bd!important;--floor:#fdf1dc!important}
+.room[data-env="lab"]{--room-bg:linear-gradient(170deg,#f1f6ff 0%,#e3edff 55%,#d3e2ff 100%)!important;--wall:#d5e3fb!important;--floor:#e6eefb!important}
+.room[data-env="attic"]{--room-bg:linear-gradient(170deg,#f4fbfd 0%,#e2f6f4 55%,#cfece9 100%)!important;--wall:#cdeae7!important;--floor:#e2f4f2!important}
+.room[data-env="vault"]{--room-bg:linear-gradient(170deg,#f3faf6 0%,#e9f6ef 55%,#d5efdf 100%)!important;--wall:#d3eede!important;--floor:#e6f6ec!important}
