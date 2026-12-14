@@ -1,0 +1,23 @@
+/* DR. LANGUAGES - desktop fill layer
+   On wide screens the play surfaces grow to the window instead of sitting
+   as a small card in a large empty page. Mobile rules stay untouched. */
+@media (min-width:761px){
+
+  /* 01 Picture Reveal - board grows to the window, the question column stretches with it */
+  body[data-game="picture"] .pr-layout{align-items:stretch}
+  body[data-game="picture"] .reveal-wrap{aspect-ratio:auto;height:clamp(400px,calc(100dvh - 330px),780px)}
+  body[data-game="picture"] .pr-side{height:100%}
+  body[data-game="picture"] #qhost{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
+
+  /* 02 Escape the Grammar Room - the room fills the height */
+  body[data-game="escape"] .room{min-height:clamp(520px,calc(100dvh - 232px),1200px)}
+
+  /* 03 Millionaire Challenge - the question stage fills the height */
+  body[data-game="millionaire"] .qstage{min-height:clamp(320px,calc(100dvh - 350px),680px)}
+
+  /* 04 Mystery Boxes - larger boxes on tall desktops */
+  body[data-game="mystery"] .grid{max-width:min(100%,840px)}
+
+  /* 05 What's Missing? - the board fills the height */
+  body[data-game="missing"] .board{min-height:clamp(420px,calc(100dvh - 330px),740px)}
+}
