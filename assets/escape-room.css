@@ -173,3 +173,13 @@ body[data-game="escape"]{--accent:#194ca7}
   .room-stage{padding-bottom:150px}
   .door{bottom:10px}
 }
+
+/* repaint the setup hero art to the Dr. Languages palette */
+.setup-hero{background:linear-gradient(150deg,#fdf7ee,#f4ead9) !important;border:1px solid #e4ded4 !important}
+.setup-hero svg [fill="#EAF4FF"],.setup-hero svg [fill="#eaf4ff"]{fill:#fbf4e8 !important}
+.setup-hero svg [fill="#CFE3FB"],.setup-hero svg [fill="#cfe3fb"]{fill:#f6ecdc !important}
+.setup-hero svg [fill="#194CA7"],.setup-hero svg [fill="#194ca7"]{fill:#c04b2b !important}
+.setup-hero svg [fill="#D5931E"],.setup-hero svg [fill="#d5931e"]{fill:#b47519 !important}
+.setup-hero svg [stroke="#194CA7"],.setup-hero svg [stroke="#194ca7"]{stroke:#c04b2b !important}
+.setup-hero svg [fill="url(#h-e1)"]{fill:#fdf1ec !important}
+.setup-hero svg [stroke="#EAF4FF"]{stroke:#e4ded4 !important}
