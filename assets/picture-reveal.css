@@ -7,12 +7,12 @@ body[data-game="picture"]{--accent:#a98d70}
   border:1px solid rgba(95,73,53,.18);background:var(--sky);
   box-shadow:0 26px 54px -34px rgba(95,73,53,.45)}
 .reveal-wrap .scene-svg{display:block;position:absolute;inset:0;width:100%;height:100%;
-  filter:blur(calc(var(--rb,14px) * .7)) saturate(1.15) brightness(.96);transform:scale(var(--rs,1.06));
+  filter:blur(calc(var(--rb,4px) * .7));transform:scale(var(--rs,1));
   transition:filter .7s ease,transform .7s ease}
 .reveal-wrap .scene-img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-  filter:blur(var(--rb,14px)) saturate(.95);transform:scale(var(--rs,1.06));
+  filter:blur(var(--rb,4px));transform:scale(var(--rs,1));
   transition:filter .7s ease,transform .7s ease}
-.reveal-wrap.solved .scene-svg,.reveal-wrap.solved .scene-img{filter:none;transform:none}
+.reveal-wrap.solved .scene-svg,.reveal-wrap.solved .scene-img{filter:none!important;transform:none!important;transition:none}
 .tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:repeat(4,1fr);
   gap:3px;padding:3px}
 .tile{position:relative;border-radius:9px;background:linear-gradient(150deg,#e7e0d3 0%,#e7e0d3 55%,#cbb9a3 100%);
