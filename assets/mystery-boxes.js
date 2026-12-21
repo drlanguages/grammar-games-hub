@@ -6,6 +6,7 @@
   var U = window.DLG.util, UI = window.DLUI;
   var stage = document.getElementById('stage');
   var shell = UI.shell({ name: 'Mystery Boxes', pill: 'Boxes' });
+  var CQ = window.DLCQ.create({ key: 'dl.mysteryBoxes.custom.v1' });
 
   var SPEC = {
     name: 'Mystery Boxes',
@@ -20,14 +21,15 @@
   function showSetup() {
     session = null; over = false;
     stage.innerHTML = '<div id="setupHost"></div>';
-    UI.setup(document.getElementById('setupHost'), SPEC, startGame);
+    UI.setup(document.getElementById('setupHost'), SPEC, function (res) { startGame(CQ.apply(res)); });
+    CQ.panel(stage);
   }
 
   function startGame(res) {
     cfg = res.config; over = false; turn = 0; doubleNext = false; busy = false;
     var items = res.items.slice();
     /* make sure there are enough challenges for the boxes */
-    if (items.length < 8) {
+    if (items.length < 8 && !cfg.customOnly) {
       var more = window.DLG.pool({ levels: cfg.levels, focus: cfg.focus, topicId: cfg.topicId, difficulty: cfg.difficulty }).items;
       var have = {}; items.forEach(function (i) { have[i.id] = 1; });
       items = items.concat(U.shuffle(more.filter(function (i) { return !have[i.id]; })).slice(0, 8 - items.length));

@@ -6,6 +6,10 @@
   var U = window.DLG.util, UI = window.DLUI;
   var stage = document.getElementById('stage');
   var shell = UI.shell({ name: "What's Missing?", pill: 'Memory' });
+  var CQ = window.DLCQ.create({
+    key: 'dl.whatsMissing.custom.v1',
+    hint: 'Type the whole sentence and put ____ where the word you want to hide should go. The correct answer is the word that disappears. Your sentences stay saved in this browser.'
+  });
 
   var SPEC = {
     name: "What's Missing?",
@@ -26,7 +30,8 @@
   function showSetup() {
     session = null;
     stage.innerHTML = '<div id="setupHost"></div>';
-    UI.setup(document.getElementById('setupHost'), SPEC, startGame);
+    UI.setup(document.getElementById('setupHost'), SPEC, function (res) { startGame(CQ.apply(res)); });
+    CQ.panel(stage);
   }
 
   function classify(word) {
@@ -99,7 +104,7 @@
     var words = sentence.split(/\s+/);
 
     /* pick the challenge type for this round */
-    var mode = ['missing', 'missing', 'changed', 'fix'][idx % 4];
+    var mode = item.custom ? ['missing', 'missing', 'changed'][idx % 3] : ['missing', 'missing', 'changed', 'fix'][idx % 4];
     if (mode === 'changed' && !changedSetup(item, words)) mode = 'missing';
     if (mode === 'fix' && !fixSetup(item, words)) mode = 'missing';
 
@@ -132,7 +137,13 @@
     return pick ? { target: pick.index, kind: pick.kind } : null;
   }
 
-  function pickTarget(words) {
+  function pickTarget(words, prefer) {
+    if (prefer) {
+      var want = String(prefer).toLowerCase();
+      for (var p = 0; p < words.length; p++) {
+        if (words[p].replace(/[^a-zA-Z']/g, '').toLowerCase() === want) return { index: p, kind: classify(words[p]) };
+      }
+    }
     var best = null;
     words.forEach(function (w, i) {
       var k = classify(w);
@@ -163,10 +174,17 @@
 
   /* ---------- round type A: a word disappears ---------- */
   function playMissing(item, words, sentence) {
-    var t = pickTarget(words);
+    var t = pickTarget(words, item.customTarget);
     var answer = words[t.index].replace(/[.,!?;:]$/, '');
     var clean = words[t.index];
-    var opts = U.shuffle([answer].concat(distractors(answer, t.kind, words)));
+    /* the teacher's own wrong options, when the hidden word is the one typed */
+    var own = (item.custom && item.options || []).filter(function (o) {
+      return o && o !== answer && o.toLowerCase() !== answer.toLowerCase();
+    });
+    var mine = item.custom && String(item.answer || '').toLowerCase() === answer.toLowerCase();
+    var opts = mine && own.length
+      ? U.shuffle([answer].concat(own.slice(0, 3)))
+      : U.shuffle([answer].concat(distractors(answer, t.kind, words)));
     var clone = cloneItem(item, opts, opts.indexOf(answer), 'Missing word: ' + answer);
 
     showPhase('Memorise the sentence', sentence, words, null, function () {

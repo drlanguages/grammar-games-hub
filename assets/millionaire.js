@@ -5,6 +5,7 @@
   var U = window.DLG.util, UI = window.DLUI;
   var stage = document.getElementById('stage');
   var shell = UI.shell({ name: 'Millionaire Challenge', pill: 'Ladder' });
+  var CQ = window.DLCQ.create({ key: 'dl.millionaire.custom.v1' });
 
   var PRIZES = [100, 200, 300, 500, 1000, 2000, 4000, 8000, 16000, 32000, 64000, 125000, 250000, 500000, 1000000];
   var SPEC = {
@@ -21,7 +22,8 @@
   function showSetup() {
     session = null; over = false;
     stage.innerHTML = '<div id="setupHost"></div>';
-    UI.setup(document.getElementById('setupHost'), SPEC, startGame);
+    UI.setup(document.getElementById('setupHost'), SPEC, function (res) { startGame(CQ.apply(res)); });
+    CQ.panel(stage);
   }
 
   function startGame(res) {

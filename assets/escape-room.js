@@ -6,6 +6,7 @@
   var U = window.DLG.util, UI = window.DLUI;
   var stage = document.getElementById('stage');
   var shell = UI.shell({ name: 'Escape the Grammar Room', pill: 'Escape' });
+  var CQ = window.DLCQ.create({ key: 'dl.escapeRoom.custom.v1' });
 
   var SPEC = {
     name: 'Escape the Grammar Room',
@@ -28,7 +29,8 @@
   function showSetup() {
     session = null; finished = false; rooms = []; roomIdx = 0;
     stage.innerHTML = '<div id="setupHost"></div>';
-    UI.setup(document.getElementById('setupHost'), SPEC, startGame);
+    UI.setup(document.getElementById('setupHost'), SPEC, function (res) { startGame(CQ.apply(res)); });
+    CQ.panel(stage);
   }
 
   /* ---------------- build rooms from the selected pool ---------------- */
@@ -39,7 +41,7 @@
     var puzzleCount = Math.min(items.length, perRoom * 5);
 
     /* top up from the same selection if the teacher picked a short round */
-    if (puzzleCount + 3 > items.length) {
+    if (!cfg.customOnly && puzzleCount + 3 > items.length) {
       var more = window.DLG.pool({ levels: cfg.levels, focus: cfg.focus, topicId: cfg.topicId, difficulty: cfg.difficulty }).items;
       var have = {};
       items.forEach(function (i) { have[i.id] = 1; });
