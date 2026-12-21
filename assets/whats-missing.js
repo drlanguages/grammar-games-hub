@@ -10,6 +10,12 @@
     key: 'dl.whatsMissing.custom.v1',
     hint: 'Type the whole sentence and put ____ where the word you want to hide should go. The correct answer is the word that disappears. Your sentences stay saved in this browser.'
   });
+  var PP = window.DLPP.create({
+    key: 'dl.whatsMissing.picture.v1',
+    kicker: 'The picture',
+    title: 'Choose the picture for this game',
+    hint: 'Thirty ready photos. Pick one for this lesson and it sits behind the sentence in every round, or leave it on no photo and the game plays as it always does. Your own uploaded picture wins over the library.'
+  });
 
   var SPEC = {
     name: "What's Missing?",
@@ -32,6 +38,7 @@
     stage.innerHTML = '<div id="setupHost"></div>';
     UI.setup(document.getElementById('setupHost'), SPEC, function (res) { startGame(CQ.apply(res)); });
     CQ.panel(stage);
+    PP.panel(stage);
   }
 
   function classify(word) {
@@ -73,6 +80,13 @@
         '<div class="board" id="board"></div>' +
         '<div class="streakline" id="wmStreak"></div>' +
       '</div>';
+
+    /* the teacher's picture, behind the sentence */
+    var pic = PP.current(), boardEl = document.getElementById('board');
+    if (pic && boardEl) {
+      boardEl.classList.add('has-photo');
+      boardEl.style.setProperty('--wm-photo', 'url("' + pic.src + '")');
+    }
 
     session.on('tick', function (left) { if (activeRing) activeRing(left, session.seconds); });
     session.on('timeout', function () { if (session._timeoutHandler) session._timeoutHandler(); });
