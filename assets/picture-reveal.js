@@ -12,32 +12,71 @@
   var cfg = null, qapi = null, guessing = false, guessUsed = false, finished = false;
   var updateRing = null;
 
-  /* scene pictures live in assets/images/scenes; the manifest names them */
-  var IMAGES = [];
-  (function loadImages() {
-    fetch('../assets/images/scenes/manifest.json', { cache: 'no-store' })
-      .then(function (r) { return r.ok ? r.json() : []; })
-      .then(function (list) {
-        if (!Array.isArray(list) || !list.length) return;
-        var ready = [];
-        var left = list.length;
-        list.forEach(function (entry) {
-          var img = new Image();
-          img.onload = function () { ready.push(entry); if (--left === 0) IMAGES = ready; };
-          img.onerror = function () { if (--left === 0) IMAGES = ready; };
-          img.src = '../assets/images/scenes/' + entry.file;
-        });
-      })
-      .catch(function () {});
-  })();
+  var PHOTOS = [
+    { file: 'photo-01.jpg', id: 'cat', name: 'a cat', category: 'animals', speaking: 'Describe the cat: what it looks like, what it is doing, and what it might do next.' },
+    { file: 'photo-02.jpg', id: 'dog', name: 'a dog', category: 'animals', speaking: 'Describe the dog in the picture. Talk about a dog you know and what it likes doing.' },
+    { file: 'photo-03.jpg', id: 'elephant', name: 'an elephant', category: 'animals', speaking: 'Describe the elephant. Where do elephants live, and what do they eat?' },
+    { file: 'photo-04.jpg', id: 'horse', name: 'a horse', category: 'animals', speaking: 'Describe the horse. Have you ever ridden a horse? Tell the class about it.' },
+    { file: 'photo-05.jpg', id: 'penguin', name: 'a penguin', category: 'animals', speaking: 'Describe the penguin. Why can a penguin live where it is so cold?' },
+    { file: 'photo-06.jpg', id: 'pizza', name: 'pizza', category: 'food', speaking: 'Describe this pizza. Order a pizza for your family and say what is on it.' },
+    { file: 'photo-07.jpg', id: 'apple', name: 'an apple', category: 'food', speaking: 'Describe the apple. What fruit do you eat every day, and when?' },
+    { file: 'photo-08.jpg', id: 'banana', name: 'a banana', category: 'food', speaking: 'Describe the banana. Talk about a meal where you ate fruit.' },
+    { file: 'photo-09.jpg', id: 'bread', name: 'bread', category: 'food', speaking: 'Describe the bread. How is bread made, and what do you eat with it?' },
+    { file: 'photo-10.jpg', id: 'eggs', name: 'eggs', category: 'food', speaking: 'Describe the eggs. What do you eat for breakfast, and who makes it?' },
+    { file: 'photo-11.jpg', id: 'bicycle', name: 'a bicycle', category: 'transport', speaking: 'Describe the bicycle. Talk about a journey you make by bicycle or on foot.' },
+    { file: 'photo-12.jpg', id: 'car', name: 'a car', category: 'transport', speaking: 'Describe the car. Talk about the car your family has, or the one you would like.' },
+    { file: 'photo-13.jpg', id: 'bus', name: 'a bus', category: 'transport', speaking: 'Describe the bus. Compare going to school by bus with going by car.' },
+    { file: 'photo-14.jpg', id: 'train', name: 'a train', category: 'transport', speaking: 'Describe the train. Talk about a long journey you have made.' },
+    { file: 'photo-15.jpg', id: 'airplane', name: 'an airplane', category: 'transport', speaking: 'Describe the airplane. Where would you fly to, and why?' },
+    { file: 'photo-16.jpg', id: 'beach', name: 'a beach', category: 'places', speaking: 'Describe the beach. Talk about a day you spent by the sea.' },
+    { file: 'photo-17.jpg', id: 'mountain', name: 'a mountain', category: 'places', speaking: 'Describe the mountain. Would you like to climb it? Say why or why not.' },
+    { file: 'photo-18.jpg', id: 'pyramids', name: 'the pyramids', category: 'places', speaking: 'Describe the pyramids. What do you know about them, and why do visitors come?' },
+    { file: 'photo-19.jpg', id: 'street', name: 'a street', category: 'places', speaking: 'Describe the street and the people in it. Give directions from here to the market.' },
+    { file: 'photo-20.jpg', id: 'park', name: 'a park', category: 'places', speaking: 'Describe the park. What do people do there, and what would you do?' },
+    { file: 'photo-21.jpg', id: 'chair', name: 'a chair', category: 'household', speaking: 'Describe the chair. Say what is in your room and where each thing is.' },
+    { file: 'photo-22.jpg', id: 'kettle', name: 'a teapot', category: 'household', speaking: 'Describe the teapot. Explain how you make tea for a visitor.' },
+    { file: 'photo-23.jpg', id: 'umbrella', name: 'an umbrella', category: 'household', speaking: 'Describe the umbrella. What do you do when it rains?' },
+    { file: 'photo-24.jpg', id: 'clock', name: 'a clock', category: 'household', speaking: 'Describe the clock. What time do you get up, and what do you do first?' },
+    { file: 'photo-25.jpg', id: 'sofa', name: 'a sofa', category: 'household', speaking: 'Describe the sofa and the room. Where do you sit at home, and why?' },
+    { file: 'photo-26.jpg', id: 'doctor', name: 'a doctor', category: 'jobs', speaking: 'Describe the doctor. Talk about a time you visited a doctor.' },
+    { file: 'photo-27.jpg', id: 'chef', name: 'a chef', category: 'jobs', speaking: 'Describe the chef. What is being cooked, and what is your favourite dish?' },
+    { file: 'photo-28.jpg', id: 'student', name: 'a student', category: 'jobs', speaking: 'Describe the students in the picture. Talk about your own school day.' },
+    { file: 'photo-29.jpg', id: 'farmer', name: 'a farmer', category: 'jobs', speaking: 'Describe the farmer and the field. What does a farmer do in a day?' },
+    { file: 'photo-30.jpg', id: 'firefighter', name: 'a firefighter', category: 'jobs', speaking: 'Describe the firefighter. What should you do if there is a fire?' }
+  ];
 
-  function pickScene(item) {
-    if (!IMAGES.length) return window.DLG_SCENES.forItem(item);
-    var pick = IMAGES[Math.floor(Math.random() * IMAGES.length)];
+  /* the teacher's pick: a photo id, or '' for a different photo each round */
+  var PICK_KEY = 'dl.pictureReveal.picture.v1';
+  var chosenPhoto = pickLoad();
+
+  function photoById(id) {
+    for (var i = 0; i < PHOTOS.length; i++) if (PHOTOS[i].id === id) return PHOTOS[i];
+    return null;
+  }
+
+  function pickLoad() {
+    try {
+      var o = JSON.parse(window.localStorage.getItem(PICK_KEY) || '{}');
+      return photoById(o && o.id ? String(o.id) : '') ? String(o.id) : '';
+    } catch (e) { return ''; }
+  }
+
+  function pickSave() {
+    try { window.localStorage.setItem(PICK_KEY, JSON.stringify({ id: chosenPhoto })); } catch (e) {}
+  }
+
+  function photoScene(p) {
     return {
-      id: pick.id, label: pick.name, speaking: pick.speaking, photo: true,
-      svg: '<img class="scene-img" src="../assets/images/scenes/' + pick.file + '" alt="' + pick.name.replace(/"/g, '') + '">'
+      id: p.id, label: p.name, photo: true, speaking: p.speaking,
+      svg: '<img class="scene-img" src="../assets/images/photos/' + p.file + '" alt="' + p.name.replace(/"/g, '') + '">'
     };
+  }
+
+  function pickScene() {
+    var picked = chosenPhoto ? photoById(chosenPhoto) : null;
+    if (picked) return photoScene(picked);
+    if (PHOTOS.length) return photoScene(PHOTOS[Math.floor(Math.random() * PHOTOS.length)]);
+    return window.DLG_SCENES.forItem(null);
   }
 
   var SPEC = {
@@ -284,6 +323,7 @@
     }
 
     function renderPic() {
+      document.dispatchEvent(new Event('dl:picture'));
       var labelEl = card.querySelector('#cqPicLabel');
       if (!customImage) {
         picPrev.className = 'cq-pic-prev';
@@ -401,11 +441,116 @@
     render();
   }
 
+
+  /* ================= the picture library =================
+     Thirty real photos. The teacher can pick one, or leave it on random and
+     every round gets a different photo. The pick is kept in this browser.
+     An uploaded picture still wins over both. */
+  var CAT_LABEL = { animals: 'Animals', food: 'Food', transport: 'Transport', places: 'Places', household: 'Household', jobs: 'Jobs' };
+
+  function photoCss() {
+    if (document.getElementById('ppCss')) return;
+    var css = '' +
+      '.pp-card{margin-top:22px;border:1px solid var(--line);background:#fff;border-radius:20px;padding:clamp(16px,2.2vw,24px);box-shadow:0 22px 46px -38px rgba(95,73,53,.5)}' +
+      '.pp-title{font-size:clamp(18px,2.2vw,22px);font-weight:900;margin:6px 0 4px;color:var(--ink);letter-spacing:-.01em}' +
+      '.pp-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 12px}' +
+      '.pp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-height:430px;overflow:auto;padding:2px}' +
+      '.pp-tile{border:2px solid var(--line);background:var(--panel2);border-radius:14px;padding:0;cursor:pointer;overflow:hidden;text-align:left;font:inherit;display:block}' +
+      '.pp-tile img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;background:var(--line2)}' +
+      '.pp-tile span{display:block;padding:7px 9px;font-size:12.5px;font-weight:800;color:var(--ink2)}' +
+      '.pp-tile:hover{border-color:var(--line2)}' +
+      '.pp-tile.on{border-color:var(--accent);box-shadow:0 0 0 3px rgba(120,93,67,.14)}' +
+      '.pp-tile.on span{color:var(--ink)}' +
+      '.pp-rand{display:flex;align-items:center;justify-content:center;min-height:104px;background:#fff;font-weight:900;color:var(--ink2);padding:14px;text-align:center;font-size:12.5px;line-height:1.45}' +
+      '.pp-rand.on{color:var(--ink)}' +
+      '.pp-now{margin:12px 0 0;font-weight:800;color:var(--ink2);font-size:13px}' +
+      '.pp-now b{color:var(--ink)}';
+    var st = document.createElement('style');
+    st.id = 'ppCss';
+    st.textContent = css;
+    document.head.appendChild(st);
+  }
+
+  function photoPanel() {
+    var setupEl = stage.querySelector('.setup');
+    if (!setupEl || !PHOTOS.length) return;
+    photoCss();
+
+    var cats = [['all', 'All pictures']], seen = {};
+    PHOTOS.forEach(function (p) {
+      if (!seen[p.category]) { seen[p.category] = 1; cats.push([p.category, CAT_LABEL[p.category] || p.category]); }
+    });
+
+    var card = document.createElement('section');
+    card.className = 'pp-card';
+    card.id = 'ppCard';
+    card.innerHTML =
+      '<span class="kicker">The picture</span>' +
+      '<h2 class="pp-title">Choose the picture behind the tiles</h2>' +
+      '<p class="hint">Thirty ready photos. Pick one for this lesson, or leave it on random and every round gets a different picture. The guess options come from the same library, so the answer always matches what is under the tiles.</p>' +
+      '<div class="pp-chips" id="ppChips"></div>' +
+      '<div class="pp-grid" id="ppGrid"></div>' +
+      '<p class="pp-now" id="ppNow"></p>';
+
+    var foot = setupEl.querySelector('.setup-foot');
+    setupEl.insertBefore(card, foot || null);
+
+    var chipsEl = card.querySelector('#ppChips');
+    var gridEl = card.querySelector('#ppGrid');
+    var nowEl = card.querySelector('#ppNow');
+    var filter = 'all';
+
+    function render() {
+      chipsEl.innerHTML = cats.map(function (c) {
+        return '<button type="button" class="chip' + (filter === c[0] ? ' on' : '') + '" data-cat="' + c[0] + '">' + U.esc(c[1]) + '</button>';
+      }).join('');
+      var list = PHOTOS.filter(function (p) { return filter === 'all' || p.category === filter; });
+      var html = '<button type="button" class="pp-tile pp-rand' + (chosenPhoto ? '' : ' on') + '" data-pick="" aria-pressed="' + (chosenPhoto ? 'false' : 'true') + '">Random<br>a different photo each round</button>';
+      html += list.map(function (p) {
+        return '<button type="button" class="pp-tile' + (chosenPhoto === p.id ? ' on' : '') + '" data-pick="' + p.id + '" aria-pressed="' + (chosenPhoto === p.id ? 'true' : 'false') + '">' +
+          '<img loading="lazy" width="1080" height="675" src="../assets/images/photos/' + p.file + '" alt="' + U.esc(p.name) + '">' +
+          '<span>' + U.esc(p.name) + '</span></button>';
+      }).join('');
+      gridEl.innerHTML = html;
+      var now = chosenPhoto
+        ? 'This picture will be used: <b>' + U.esc(photoById(chosenPhoto).name) + '</b>.'
+        : 'Random: the game picks a different photo each round.';
+      if (customImage) now += ' <span style="color:var(--accent)">Your uploaded picture is used instead.</span>';
+      nowEl.innerHTML = now;
+    }
+
+    chipsEl.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-cat]');
+      if (!b) return;
+      filter = b.getAttribute('data-cat');
+      render();
+    });
+
+    gridEl.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pick]');
+      if (!b) return;
+      var id = b.getAttribute('data-pick');
+      chosenPhoto = id && photoById(id) ? id : '';
+      pickSave();
+      render();
+      UI.sound.tap();
+      if (chosenPhoto) UI.toast('Picture: ' + photoById(chosenPhoto).name, 'good');
+      else UI.toast('Random picture each round');
+    });
+
+    document.addEventListener('dl:picture', function () {
+      if (document.body.contains(card)) render();
+    });
+
+    render();
+  }
+
   /* ---------------- setup ---------------- */
   function showSetup() {
     session = null; finished = false;
     stage.innerHTML = '<div id="setupHost"></div>';
     UI.setup(document.getElementById('setupHost'), SPEC, startWithOwn);
+    photoPanel();
     cqPanel();
   }
 
@@ -438,7 +583,7 @@
         ? 'Describe this picture, then use "' + customImage.label + '" in a sentence.'
         : 'Describe this picture in English.',
       svg: '<img class="scene-img" src="' + customImage.src + '" alt="' + (customImage.label || 'your picture').replace(/"/g, '') + '">'
-    } : pickScene(res.items[0]);
+    } : pickScene();
 
     var perCorrect = Math.max(1, Math.ceil(24 / Math.max(4, session.items.length)));
     GAME.perCorrect = perCorrect;
@@ -609,8 +754,8 @@
   function openGuess() {
     if (guessUsed || guessing) return;
     guessing = true;
-    var labels = IMAGES.length
-      ? IMAGES.map(function (e) { return { id: e.id, label: e.name }; })
+    var labels = PHOTOS.length
+      ? PHOTOS.map(function (p) { return { id: p.id, label: p.name }; })
       : Object.keys(window.DLG_SCENES.all).map(function (k) { return { id: k, label: window.DLG_SCENES.all[k].label }; });
     var seenLabels = {}, uniqLabels = [];
     labels.forEach(function (l) { if (!seenLabels[l.label]) { seenLabels[l.label] = 1; uniqLabels.push(l); } });
